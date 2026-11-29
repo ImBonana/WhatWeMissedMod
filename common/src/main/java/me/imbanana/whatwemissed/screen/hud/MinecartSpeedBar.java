@@ -30,7 +30,8 @@ public class MinecartSpeedBar implements ContextualBar {
         int left = this.left(this.minecraft.getWindow());
         int top = this.top(this.minecraft.getWindow());
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SPEED_BAR_BACKGROUND_SPRITE, left, top, 182, 5);
-        int progress = Mth.lerpDiscrete((float) (minecart.getDeltaMovement().length() / minecart.getMaxSpeed(null)), 0, 182);
+        float rawProgress = (float) Math.clamp(minecart.getDeltaMovement().length() / minecart.getMaxSpeed(null), 0f, 1f);
+        int progress = Mth.lerpDiscrete(rawProgress, 0, 182);
         if (progress > 0) {
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SPEED_BAR_PROGRESS_SPRITE, 182, 5, 0, 0, left, top, progress, 5);
         }
