@@ -12,18 +12,18 @@ public class ModEventsFabric {
 
         OxidizableBlocksRegistry.registerWeatheringCopperBlocks(ModBlocks.COPPER_RAIL);
 
-        BlockTransformerHelper.registerStripping(ModBlocks.OAK_WALL, ModBlocks.STRIPPED_OAK_WALL);
-        BlockTransformerHelper.registerStripping(ModBlocks.SPRUCE_WALL, ModBlocks.STRIPPED_SPRUCE_WALL);
-        BlockTransformerHelper.registerStripping(ModBlocks.BIRCH_WALL, ModBlocks.STRIPPED_BIRCH_WALL);
-        BlockTransformerHelper.registerStripping(ModBlocks.JUNGLE_WALL, ModBlocks.STRIPPED_JUNGLE_WALL);
-        BlockTransformerHelper.registerStripping(ModBlocks.ACACIA_WALL, ModBlocks.STRIPPED_ACACIA_WALL);
-        BlockTransformerHelper.registerStripping(ModBlocks.DARK_OAK_WALL, ModBlocks.STRIPPED_DARK_OAK_WALL);
-        BlockTransformerHelper.registerStripping(ModBlocks.MANGROVE_WALL, ModBlocks.STRIPPED_MANGROVE_WALL);
-        BlockTransformerHelper.registerStripping(ModBlocks.CHERRY_WALL, ModBlocks.STRIPPED_CHERRY_WALL);
-        BlockTransformerHelper.registerStripping(ModBlocks.PALE_OAK_WALL, ModBlocks.STRIPPED_PALE_OAK_WALL);
-        BlockTransformerHelper.registerStripping(ModBlocks.POPLAR_WALL, ModBlocks.STRIPPED_POPLAR_WALL);
-        BlockTransformerHelper.registerStripping(ModBlocks.BAMBOO_WALL, ModBlocks.STRIPPED_BAMBOO_WALL);
-        BlockTransformerHelper.registerStripping(ModBlocks.CRIMSON_STEM_WALL, ModBlocks.STRIPPED_CRIMSON_STEM_WALL);
-        BlockTransformerHelper.registerStripping(ModBlocks.WARPED_STEM_WALL, ModBlocks.STRIPPED_WARPED_STEM_WALL);
+        BlockTransformerHelper.registerStripping(ModBlocks.OAK_BEAM, ModBlocks.STRIPPED_OAK_BEAM);
+        BlockTransformerHelper.registerStripping(ModBlocks.SPRUCE_BEAM, ModBlocks.STRIPPED_SPRUCE_BEAM);
+        BlockTransformerHelper.registerStripping(ModBlocks.BIRCH_BEAM, ModBlocks.STRIPPED_BIRCH_BEAM);
+        BlockTransformerHelper.registerStripping(ModBlocks.JUNGLE_BEAM, ModBlocks.STRIPPED_JUNGLE_BEAM);
+        BlockTransformerHelper.registerStripping(ModBlocks.ACACIA_BEAM, ModBlocks.STRIPPED_ACACIA_BEAM);
+        BlockTransformerHelper.registerStripping(ModBlocks.DARK_OAK_BEAM, ModBlocks.STRIPPED_DARK_OAK_BEAM);
+        BlockTransformerHelper.registerStripping(ModBlocks.MANGROVE_BEAM, ModBlocks.STRIPPED_MANGROVE_BEAM);
+        BlockTransformerHelper.registerStripping(ModBlocks.CHERRY_BEAM, ModBlocks.STRIPPED_CHERRY_BEAM);
+        BlockTransformerHelper.registerStripping(ModBlocks.PALE_OAK_BEAM, ModBlocks.STRIPPED_PALE_OAK_BEAM);
+        BlockTransformerHelper.registerStripping(ModBlocks.POPLAR_BEAM, ModBlocks.STRIPPED_POPLAR_BEAM);
+        BlockTransformerHelper.registerStripping(ModBlocks.BAMBOO_BEAM, ModBlocks.STRIPPED_BAMBOO_BEAM);
+        BlockTransformerHelper.registerStripping(ModBlocks.CRIMSON_STEM_BEAM, ModBlocks.STRIPPED_CRIMSON_STEM_BEAM);
+        BlockTransformerHelper.registerStripping(ModBlocks.WARPED_STEM_BEAM, ModBlocks.STRIPPED_WARPED_STEM_BEAM);
     }
 }

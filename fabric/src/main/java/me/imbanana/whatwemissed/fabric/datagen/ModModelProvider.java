@@ -2,6 +2,7 @@ package me.imbanana.whatwemissed.fabric.datagen;
 
 import me.imbanana.whatwemissed.WhatWeMissed;
 import me.imbanana.whatwemissed.block.ModBlocks;
+import me.imbanana.whatwemissed.block.custom.BeamBlock;
 import me.imbanana.whatwemissed.block.custom.ConveyorRailBlock;
 import me.imbanana.whatwemissed.block.custom.RailJunctionBlock;
 import me.imbanana.whatwemissed.fabric.datagen.util.ModModelTemplates;
@@ -15,6 +16,8 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
@@ -31,6 +34,7 @@ import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.PistonType;
 import net.minecraft.world.level.block.state.properties.RailShape;
+import net.minecraft.world.level.block.state.properties.WallSide;
 
 import java.util.*;
 
@@ -55,20 +59,20 @@ public class ModModelProvider extends FabricModelProvider {
         ));
 
         Set<Block> baseTexturedWalls = Set.of(
-                ModBlocks.OAK_WALL,
-                ModBlocks.SPRUCE_WALL,
-                ModBlocks.BIRCH_WALL,
-                ModBlocks.JUNGLE_WALL,
-                ModBlocks.ACACIA_WALL,
-                ModBlocks.DARK_OAK_WALL,
-                ModBlocks.MANGROVE_WALL,
-                ModBlocks.CHERRY_WALL,
-                ModBlocks.PALE_OAK_WALL,
-                ModBlocks.POPLAR_WALL,
-                ModBlocks.CRIMSON_STEM_WALL,
-                ModBlocks.WARPED_STEM_WALL
+                ModBlocks.OAK_BEAM,
+                ModBlocks.SPRUCE_BEAM,
+                ModBlocks.BIRCH_BEAM,
+                ModBlocks.JUNGLE_BEAM,
+                ModBlocks.ACACIA_BEAM,
+                ModBlocks.DARK_OAK_BEAM,
+                ModBlocks.MANGROVE_BEAM,
+                ModBlocks.CHERRY_BEAM,
+                ModBlocks.PALE_OAK_BEAM,
+                ModBlocks.POPLAR_BEAM,
+                ModBlocks.CRIMSON_STEM_BEAM,
+                ModBlocks.WARPED_STEM_BEAM
         );
-        ModBlocks.woodWalls().forEach((wall, base) -> createWall(blockModelGenerators, wall, baseTexturedWalls.contains(wall) ? base : wall));
+        ModBlocks.woodWalls().forEach((wall, base) -> createBeam(blockModelGenerators, wall, baseTexturedWalls.contains(wall) ? base : wall));
     }
 
     @Override
@@ -102,14 +106,32 @@ public class ModModelProvider extends FabricModelProvider {
         blockModelGenerators.itemModelOutput.copy(unwaxed.asItem(), waxed.asItem());
     }
 
-    private static void createWall(BlockModelGenerators blockModelGenerators, Block block, Block textureSource) {
+    private static void createBeam(BlockModelGenerators blockModelGenerators, Block block, Block textureSource) {
         TextureMapping texture = TextureMapping.singleSlot(TextureSlot.WALL, TextureMapping.getBlockTexture(textureSource));
         MultiVariant post = BlockModelGenerators.plainVariant(ModelTemplates.WALL_POST.create(block, texture, blockModelGenerators.modelOutput));
         MultiVariant lowSide = BlockModelGenerators.plainVariant(ModelTemplates.WALL_LOW_SIDE.create(block, texture, blockModelGenerators.modelOutput));
         MultiVariant tallSide = BlockModelGenerators.plainVariant(ModelTemplates.WALL_TALL_SIDE.create(block, texture, blockModelGenerators.modelOutput));
+        MultiVariant horizontal = BlockModelGenerators.plainVariant(ModModelTemplates.WALL_POST_HORIZONTAL.create(block, texture, blockModelGenerators.modelOutput));
 
-        blockModelGenerators.blockStateOutput.accept(BlockModelGenerators.createWall(block, post, lowSide, tallSide));
+        blockModelGenerators.blockStateOutput.accept(createBeamDefinition(block, post, lowSide, tallSide, horizontal));
         blockModelGenerators.registerSimpleItemModel(block, ModelTemplates.WALL_INVENTORY.create(block, texture, blockModelGenerators.modelOutput));
+    }
+
+    private static BlockModelDefinitionGenerator createBeamDefinition(final Block block, final MultiVariant post, final MultiVariant lowSide, final MultiVariant tallSide, final MultiVariant horizontal) {
+        return MultiPartGenerator.multiPart(block)
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.UP, true).term(BeamBlock.HORIZONTAL, false), post)
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.NORTH_WALL, WallSide.LOW).term(BeamBlock.HORIZONTAL, false), lowSide.with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.EAST_WALL, WallSide.LOW).term(BeamBlock.HORIZONTAL, false), lowSide.with(BlockModelGenerators.Y_ROT_90).with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.SOUTH_WALL, WallSide.LOW).term(BeamBlock.HORIZONTAL, false), lowSide.with(BlockModelGenerators.Y_ROT_180).with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.WEST_WALL, WallSide.LOW).term(BeamBlock.HORIZONTAL, false), lowSide.with(BlockModelGenerators.Y_ROT_270).with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.NORTH_WALL, WallSide.TALL).term(BeamBlock.HORIZONTAL, false), tallSide.with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.EAST_WALL, WallSide.TALL).term(BeamBlock.HORIZONTAL, false), tallSide.with(BlockModelGenerators.Y_ROT_90).with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.SOUTH_WALL, WallSide.TALL).term(BeamBlock.HORIZONTAL, false), tallSide.with(BlockModelGenerators.Y_ROT_180).with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.WEST_WALL, WallSide.TALL).term(BeamBlock.HORIZONTAL, false), tallSide.with(BlockModelGenerators.Y_ROT_270).with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH).term(BeamBlock.HORIZONTAL, true), horizontal.with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST).term(BeamBlock.HORIZONTAL, true), horizontal.with(BlockModelGenerators.Y_ROT_90).with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH).term(BeamBlock.HORIZONTAL, true), horizontal.with(BlockModelGenerators.Y_ROT_180).with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST).term(BeamBlock.HORIZONTAL, true), horizontal.with(BlockModelGenerators.Y_ROT_270).with(BlockModelGenerators.UV_LOCK));
     }
 
     private static void createRailJunction(BlockModelGenerators blockModelGenerators, Block block) {

@@ -1,0 +1,6 @@
+{
+  "parent": "what_we_missed:block/template_wall_post_horizontal",
+  "textures": {
+    "wall": "what_we_missed:block/stripped_spruce_beam"
+  }
+}

@@ -18,7 +18,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class ModBlocks {
-    private static final Map<Block, Block> WOOD_WALLS = new LinkedHashMap<>();
+    private static final Map<Block, Block> WOOD_BEAMS = new LinkedHashMap<>();
 
     public static final Block DEBUG_REDSTONE_SIGNAL = registerWithItem(ModBlockItemIds.DEBUG_REDSTONE_SIGNAL, RedstoneSignalBlock::new, BlockBehaviour.Properties.of()
             .mapColor(MapColor.FIRE)
@@ -54,32 +54,32 @@ public class ModBlocks {
             ModBlockItemIds.CONVEYOR_RAIL, ConveyorRailBlock::new, BlockBehaviour.Properties.of().noCollision().strength(0.7F).sound(SoundType.METAL)
     );
     public static final Block TACKY_PISTON = registerWithItem(ModBlockItemIds.TACKY_PISTON, TackyPistonBlock::new, Blocks.pistonProperties());
-    public static final Block OAK_WALL = registerWoodWall(ModBlockItemIds.OAK_WALL, Blocks.OAK_LOG);
-    public static final Block STRIPPED_OAK_WALL = registerWoodWall(ModBlockItemIds.STRIPPED_OAK_WALL, Blocks.STRIPPED_OAK_LOG);
-    public static final Block SPRUCE_WALL = registerWoodWall(ModBlockItemIds.SPRUCE_WALL, Blocks.SPRUCE_LOG);
-    public static final Block STRIPPED_SPRUCE_WALL = registerWoodWall(ModBlockItemIds.STRIPPED_SPRUCE_WALL, Blocks.STRIPPED_SPRUCE_LOG);
-    public static final Block BIRCH_WALL = registerWoodWall(ModBlockItemIds.BIRCH_WALL, Blocks.BIRCH_LOG);
-    public static final Block STRIPPED_BIRCH_WALL = registerWoodWall(ModBlockItemIds.STRIPPED_BIRCH_WALL, Blocks.STRIPPED_BIRCH_LOG);
-    public static final Block JUNGLE_WALL = registerWoodWall(ModBlockItemIds.JUNGLE_WALL, Blocks.JUNGLE_LOG);
-    public static final Block STRIPPED_JUNGLE_WALL = registerWoodWall(ModBlockItemIds.STRIPPED_JUNGLE_WALL, Blocks.STRIPPED_JUNGLE_LOG);
-    public static final Block ACACIA_WALL = registerWoodWall(ModBlockItemIds.ACACIA_WALL, Blocks.ACACIA_LOG);
-    public static final Block STRIPPED_ACACIA_WALL = registerWoodWall(ModBlockItemIds.STRIPPED_ACACIA_WALL, Blocks.STRIPPED_ACACIA_LOG);
-    public static final Block DARK_OAK_WALL = registerWoodWall(ModBlockItemIds.DARK_OAK_WALL, Blocks.DARK_OAK_LOG);
-    public static final Block STRIPPED_DARK_OAK_WALL = registerWoodWall(ModBlockItemIds.STRIPPED_DARK_OAK_WALL, Blocks.STRIPPED_DARK_OAK_LOG);
-    public static final Block MANGROVE_WALL = registerWoodWall(ModBlockItemIds.MANGROVE_WALL, Blocks.MANGROVE_LOG);
-    public static final Block STRIPPED_MANGROVE_WALL = registerWoodWall(ModBlockItemIds.STRIPPED_MANGROVE_WALL, Blocks.STRIPPED_MANGROVE_LOG);
-    public static final Block CHERRY_WALL = registerWoodWall(ModBlockItemIds.CHERRY_WALL, Blocks.CHERRY_LOG);
-    public static final Block STRIPPED_CHERRY_WALL = registerWoodWall(ModBlockItemIds.STRIPPED_CHERRY_WALL, Blocks.STRIPPED_CHERRY_LOG);
-    public static final Block PALE_OAK_WALL = registerWoodWall(ModBlockItemIds.PALE_OAK_WALL, Blocks.PALE_OAK_LOG);
-    public static final Block STRIPPED_PALE_OAK_WALL = registerWoodWall(ModBlockItemIds.STRIPPED_PALE_OAK_WALL, Blocks.STRIPPED_PALE_OAK_LOG);
-    public static final Block POPLAR_WALL = registerWoodWall(ModBlockItemIds.POPLAR_WALL, Blocks.POPLAR_LOG);
-    public static final Block STRIPPED_POPLAR_WALL = registerWoodWall(ModBlockItemIds.STRIPPED_POPLAR_WALL, Blocks.STRIPPED_POPLAR_LOG);
-    public static final Block BAMBOO_WALL = registerWoodWall(ModBlockItemIds.BAMBOO_WALL, Blocks.BAMBOO_BLOCK);
-    public static final Block STRIPPED_BAMBOO_WALL = registerWoodWall(ModBlockItemIds.STRIPPED_BAMBOO_WALL, Blocks.STRIPPED_BAMBOO_BLOCK);
-    public static final Block CRIMSON_STEM_WALL = registerWoodWall(ModBlockItemIds.CRIMSON_STEM_WALL, Blocks.CRIMSON_STEM);
-    public static final Block STRIPPED_CRIMSON_STEM_WALL = registerWoodWall(ModBlockItemIds.STRIPPED_CRIMSON_STEM_WALL, Blocks.STRIPPED_CRIMSON_STEM);
-    public static final Block WARPED_STEM_WALL = registerWoodWall(ModBlockItemIds.WARPED_STEM_WALL, Blocks.WARPED_STEM);
-    public static final Block STRIPPED_WARPED_STEM_WALL = registerWoodWall(ModBlockItemIds.STRIPPED_WARPED_STEM_WALL, Blocks.STRIPPED_WARPED_STEM);
+    public static final Block OAK_BEAM = registerWoodBeam(ModBlockItemIds.OAK_BEAM, Blocks.OAK_LOG);
+    public static final Block STRIPPED_OAK_BEAM = registerWoodBeam(ModBlockItemIds.STRIPPED_OAK_BEAM, Blocks.STRIPPED_OAK_LOG);
+    public static final Block SPRUCE_BEAM = registerWoodBeam(ModBlockItemIds.SPRUCE_BEAM, Blocks.SPRUCE_LOG);
+    public static final Block STRIPPED_SPRUCE_BEAM = registerWoodBeam(ModBlockItemIds.STRIPPED_SPRUCE_BEAM, Blocks.STRIPPED_SPRUCE_LOG);
+    public static final Block BIRCH_BEAM = registerWoodBeam(ModBlockItemIds.BIRCH_BEAM, Blocks.BIRCH_LOG);
+    public static final Block STRIPPED_BIRCH_BEAM = registerWoodBeam(ModBlockItemIds.STRIPPED_BIRCH_BEAM, Blocks.STRIPPED_BIRCH_LOG);
+    public static final Block JUNGLE_BEAM = registerWoodBeam(ModBlockItemIds.JUNGLE_BEAM, Blocks.JUNGLE_LOG);
+    public static final Block STRIPPED_JUNGLE_BEAM = registerWoodBeam(ModBlockItemIds.STRIPPED_JUNGLE_BEAM, Blocks.STRIPPED_JUNGLE_LOG);
+    public static final Block ACACIA_BEAM = registerWoodBeam(ModBlockItemIds.ACACIA_BEAM, Blocks.ACACIA_LOG);
+    public static final Block STRIPPED_ACACIA_BEAM = registerWoodBeam(ModBlockItemIds.STRIPPED_ACACIA_BEAM, Blocks.STRIPPED_ACACIA_LOG);
+    public static final Block DARK_OAK_BEAM = registerWoodBeam(ModBlockItemIds.DARK_OAK_BEAM, Blocks.DARK_OAK_LOG);
+    public static final Block STRIPPED_DARK_OAK_BEAM = registerWoodBeam(ModBlockItemIds.STRIPPED_DARK_OAK_BEAM, Blocks.STRIPPED_DARK_OAK_LOG);
+    public static final Block MANGROVE_BEAM = registerWoodBeam(ModBlockItemIds.MANGROVE_BEAM, Blocks.MANGROVE_LOG);
+    public static final Block STRIPPED_MANGROVE_BEAM = registerWoodBeam(ModBlockItemIds.STRIPPED_MANGROVE_BEAM, Blocks.STRIPPED_MANGROVE_LOG);
+    public static final Block CHERRY_BEAM = registerWoodBeam(ModBlockItemIds.CHERRY_BEAM, Blocks.CHERRY_LOG);
+    public static final Block STRIPPED_CHERRY_BEAM = registerWoodBeam(ModBlockItemIds.STRIPPED_CHERRY_BEAM, Blocks.STRIPPED_CHERRY_LOG);
+    public static final Block PALE_OAK_BEAM = registerWoodBeam(ModBlockItemIds.PALE_OAK_BEAM, Blocks.PALE_OAK_LOG);
+    public static final Block STRIPPED_PALE_OAK_BEAM = registerWoodBeam(ModBlockItemIds.STRIPPED_PALE_OAK_BEAM, Blocks.STRIPPED_PALE_OAK_LOG);
+    public static final Block POPLAR_BEAM = registerWoodBeam(ModBlockItemIds.POPLAR_BEAM, Blocks.POPLAR_LOG);
+    public static final Block STRIPPED_POPLAR_BEAM = registerWoodBeam(ModBlockItemIds.STRIPPED_POPLAR_BEAM, Blocks.STRIPPED_POPLAR_LOG);
+    public static final Block BAMBOO_BEAM = registerWoodBeam(ModBlockItemIds.BAMBOO_BEAM, Blocks.BAMBOO_BLOCK);
+    public static final Block STRIPPED_BAMBOO_BEAM = registerWoodBeam(ModBlockItemIds.STRIPPED_BAMBOO_BEAM, Blocks.STRIPPED_BAMBOO_BLOCK);
+    public static final Block CRIMSON_STEM_BEAM = registerWoodBeam(ModBlockItemIds.CRIMSON_STEM_BEAM, Blocks.CRIMSON_STEM);
+    public static final Block STRIPPED_CRIMSON_STEM_BEAM = registerWoodBeam(ModBlockItemIds.STRIPPED_CRIMSON_STEM_BEAM, Blocks.STRIPPED_CRIMSON_STEM);
+    public static final Block WARPED_STEM_BEAM = registerWoodBeam(ModBlockItemIds.WARPED_STEM_BEAM, Blocks.WARPED_STEM);
+    public static final Block STRIPPED_WARPED_STEM_BEAM = registerWoodBeam(ModBlockItemIds.STRIPPED_WARPED_STEM_BEAM, Blocks.STRIPPED_WARPED_STEM);
 
 
     private static Supplier<Block> register(ResourceKey<Block> id, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
@@ -102,18 +102,18 @@ public class ModBlocks {
         return block;
     }
 
-    private static Block registerWoodWall(final BlockItemId id, final Block base) {
-        Block wall = registerWall(id, base);
-        WOOD_WALLS.put(wall, base);
+    private static Block registerWoodBeam(final BlockItemId id, final Block base) {
+        Block wall = registerBeam(id, base);
+        WOOD_BEAMS.put(wall, base);
         return wall;
     }
 
-    private static Block registerWall(final BlockItemId id, final Block base) {
-        return registerWithItem(id, WallBlock::new, BlockBehaviour.Properties.ofFullCopy(base).mapColor(base.defaultMapColor()).forceSolidOn());
+    private static Block registerBeam(final BlockItemId id, final Block base) {
+        return registerWithItem(id, BeamBlock::new, BlockBehaviour.Properties.ofFullCopy(base).mapColor(base.defaultMapColor()).forceSolidOn());
     }
 
     public static Map<Block, Block> woodWalls() {
-        return Collections.unmodifiableMap(WOOD_WALLS);
+        return Collections.unmodifiableMap(WOOD_BEAMS);
     }
 
     public static void init() { }

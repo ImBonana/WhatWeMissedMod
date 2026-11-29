@@ -1,6 +1,6 @@
 {
     "values": {
-        "what_we_missed:oak_wall": {
+        "what_we_missed:oak_beam": {
             "transformer": "minecraft:axe",
             "transform_data": {
                 "block_state_provider": {
@@ -9,12 +9,12 @@
                         {
                             "if_true": {
                                 "type": "minecraft:matching_blocks",
-                                "blocks": "what_we_missed:oak_wall"
+                                "blocks": "what_we_missed:oak_beam"
                             },
                             "then": {
                                 "type": "minecraft:copy_properties",
                                 "source": {
-                                    "id": "what_we_missed:stripped_oak_wall"
+                                    "id": "what_we_missed:stripped_oak_beam"
                                 }
                             }
                         }
@@ -24,7 +24,7 @@
                 "item_damage_per_use": 1
             }
         },
-        "what_we_missed:spruce_wall": {
+        "what_we_missed:spruce_beam": {
             "transformer": "minecraft:axe",
             "transform_data": {
                 "block_state_provider": {
@@ -33,12 +33,12 @@
                         {
                             "if_true": {
                                 "type": "minecraft:matching_blocks",
-                                "blocks": "what_we_missed:spruce_wall"
+                                "blocks": "what_we_missed:spruce_beam"
                             },
                             "then": {
                                 "type": "minecraft:copy_properties",
                                 "source": {
-                                    "id": "what_we_missed:stripped_spruce_wall"
+                                    "id": "what_we_missed:stripped_spruce_beam"
                                 }
                             }
                         }
@@ -48,7 +48,7 @@
                 "item_damage_per_use": 1
             }
         },
-        "what_we_missed:birch_wall": {
+        "what_we_missed:birch_beam": {
             "transformer": "minecraft:axe",
             "transform_data": {
                 "block_state_provider": {
@@ -57,12 +57,12 @@
                         {
                             "if_true": {
                                 "type": "minecraft:matching_blocks",
-                                "blocks": "what_we_missed:birch_wall"
+                                "blocks": "what_we_missed:birch_beam"
                             },
                             "then": {
                                 "type": "minecraft:copy_properties",
                                 "source": {
-                                    "id": "what_we_missed:stripped_birch_wall"
+                                    "id": "what_we_missed:stripped_birch_beam"
                                 }
                             }
                         }
@@ -72,7 +72,7 @@
                 "item_damage_per_use": 1
             }
         },
-        "what_we_missed:jungle_wall": {
+        "what_we_missed:jungle_beam": {
             "transformer": "minecraft:axe",
             "transform_data": {
                 "block_state_provider": {
@@ -81,12 +81,12 @@
                         {
                             "if_true": {
                                 "type": "minecraft:matching_blocks",
-                                "blocks": "what_we_missed:jungle_wall"
+                                "blocks": "what_we_missed:jungle_beam"
                             },
                             "then": {
                                 "type": "minecraft:copy_properties",
                                 "source": {
-                                    "id": "what_we_missed:stripped_jungle_wall"
+                                    "id": "what_we_missed:stripped_jungle_beam"
                                 }
                             }
                         }
@@ -96,7 +96,7 @@
                 "item_damage_per_use": 1
             }
         },
-        "what_we_missed:acacia_wall": {
+        "what_we_missed:acacia_beam": {
             "transformer": "minecraft:axe",
             "transform_data": {
                 "block_state_provider": {
@@ -105,12 +105,12 @@
                         {
                             "if_true": {
                                 "type": "minecraft:matching_blocks",
-                                "blocks": "what_we_missed:acacia_wall"
+                                "blocks": "what_we_missed:acacia_beam"
                             },
                             "then": {
                                 "type": "minecraft:copy_properties",
                                 "source": {
-                                    "id": "what_we_missed:stripped_acacia_wall"
+                                    "id": "what_we_missed:stripped_acacia_beam"
                                 }
                             }
                         }
@@ -120,7 +120,7 @@
                 "item_damage_per_use": 1
             }
         },
-        "what_we_missed:dark_oak_wall": {
+        "what_we_missed:dark_oak_beam": {
             "transformer": "minecraft:axe",
             "transform_data": {
                 "block_state_provider": {
@@ -129,12 +129,12 @@
                         {
                             "if_true": {
                                 "type": "minecraft:matching_blocks",
-                                "blocks": "what_we_missed:dark_oak_wall"
+                                "blocks": "what_we_missed:dark_oak_beam"
                             },
                             "then": {
                                 "type": "minecraft:copy_properties",
                                 "source": {
-                                    "id": "what_we_missed:stripped_dark_oak_wall"
+                                    "id": "what_we_missed:stripped_dark_oak_beam"
                                 }
                             }
                         }
@@ -144,7 +144,7 @@
                 "item_damage_per_use": 1
             }
         },
-        "what_we_missed:mangrove_wall": {
+        "what_we_missed:mangrove_beam": {
             "transformer": "minecraft:axe",
             "transform_data": {
                 "block_state_provider": {
@@ -153,12 +153,12 @@
                         {
                             "if_true": {
                                 "type": "minecraft:matching_blocks",
-                                "blocks": "what_we_missed:mangrove_wall"
+                                "blocks": "what_we_missed:mangrove_beam"
                             },
                             "then": {
                                 "type": "minecraft:copy_properties",
                                 "source": {
-                                    "id": "what_we_missed:stripped_mangrove_wall"
+                                    "id": "what_we_missed:stripped_mangrove_beam"
                                 }
                             }
                         }
@@ -168,7 +168,7 @@
                 "item_damage_per_use": 1
             }
         },
-        "what_we_missed:cherry_wall": {
+        "what_we_missed:cherry_beam": {
             "transformer": "minecraft:axe",
             "transform_data": {
                 "block_state_provider": {
@@ -177,12 +177,12 @@
                         {
                             "if_true": {
                                 "type": "minecraft:matching_blocks",
-                                "blocks": "what_we_missed:cherry_wall"
+                                "blocks": "what_we_missed:cherry_beam"
                             },
                             "then": {
                                 "type": "minecraft:copy_properties",
                                 "source": {
-                                    "id": "what_we_missed:stripped_cherry_wall"
+                                    "id": "what_we_missed:stripped_cherry_beam"
                                 }
                             }
                         }
@@ -192,7 +192,7 @@
                 "item_damage_per_use": 1
             }
         },
-        "what_we_missed:pale_oak_wall": {
+        "what_we_missed:pale_oak_beam": {
             "transformer": "minecraft:axe",
             "transform_data": {
                 "block_state_provider": {
@@ -201,12 +201,12 @@
                         {
                             "if_true": {
                                 "type": "minecraft:matching_blocks",
-                                "blocks": "what_we_missed:pale_oak_wall"
+                                "blocks": "what_we_missed:pale_oak_beam"
                             },
                             "then": {
                                 "type": "minecraft:copy_properties",
                                 "source": {
-                                    "id": "what_we_missed:stripped_pale_oak_wall"
+                                    "id": "what_we_missed:stripped_pale_oak_beam"
                                 }
                             }
                         }
@@ -216,7 +216,7 @@
                 "item_damage_per_use": 1
             }
         },
-        "what_we_missed:poplar_wall": {
+        "what_we_missed:poplar_beam": {
             "transformer": "minecraft:axe",
             "transform_data": {
                 "block_state_provider": {
@@ -225,12 +225,12 @@
                         {
                             "if_true": {
                                 "type": "minecraft:matching_blocks",
-                                "blocks": "what_we_missed:poplar_wall"
+                                "blocks": "what_we_missed:poplar_beam"
                             },
                             "then": {
                                 "type": "minecraft:copy_properties",
                                 "source": {
-                                    "id": "what_we_missed:stripped_poplar_wall"
+                                    "id": "what_we_missed:stripped_poplar_beam"
                                 }
                             }
                         }
@@ -240,7 +240,7 @@
                 "item_damage_per_use": 1
             }
         },
-        "what_we_missed:bamboo_wall": {
+        "what_we_missed:bamboo_beam": {
             "transformer": "minecraft:axe",
             "transform_data": {
                 "block_state_provider": {
@@ -249,12 +249,12 @@
                         {
                             "if_true": {
                                 "type": "minecraft:matching_blocks",
-                                "blocks": "what_we_missed:bamboo_wall"
+                                "blocks": "what_we_missed:bamboo_beam"
                             },
                             "then": {
                                 "type": "minecraft:copy_properties",
                                 "source": {
-                                    "id": "what_we_missed:stripped_bamboo_wall"
+                                    "id": "what_we_missed:stripped_bamboo_beam"
                                 }
                             }
                         }
@@ -264,7 +264,7 @@
                 "item_damage_per_use": 1
             }
         },
-        "what_we_missed:crimson_stem_wall": {
+        "what_we_missed:crimson_stem_beam": {
             "transformer": "minecraft:axe",
             "transform_data": {
                 "block_state_provider": {
@@ -273,12 +273,12 @@
                         {
                             "if_true": {
                                 "type": "minecraft:matching_blocks",
-                                "blocks": "what_we_missed:crimson_stem_wall"
+                                "blocks": "what_we_missed:crimson_stem_beam"
                             },
                             "then": {
                                 "type": "minecraft:copy_properties",
                                 "source": {
-                                    "id": "what_we_missed:stripped_crimson_stem_wall"
+                                    "id": "what_we_missed:stripped_crimson_stem_beam"
                                 }
                             }
                         }
@@ -288,7 +288,7 @@
                 "item_damage_per_use": 1
             }
         },
-        "what_we_missed:warped_stem_wall": {
+        "what_we_missed:warped_stem_beam": {
             "transformer": "minecraft:axe",
             "transform_data": {
                 "block_state_provider": {
@@ -297,12 +297,12 @@
                         {
                             "if_true": {
                                 "type": "minecraft:matching_blocks",
-                                "blocks": "what_we_missed:warped_stem_wall"
+                                "blocks": "what_we_missed:warped_stem_beam"
                             },
                             "then": {
                                 "type": "minecraft:copy_properties",
                                 "source": {
-                                    "id": "what_we_missed:stripped_warped_stem_wall"
+                                    "id": "what_we_missed:stripped_warped_stem_beam"
                                 }
                             }
                         }
