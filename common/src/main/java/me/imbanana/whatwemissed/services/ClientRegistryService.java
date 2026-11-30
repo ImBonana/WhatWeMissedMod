@@ -4,6 +4,8 @@ import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
@@ -17,4 +19,6 @@ public interface ClientRegistryService {
     void whenRegisteringEntityRenderers(Runnable action);
 
     void registerRenderPipeline(RenderPipeline pipeline);
+
+    void registerBuiltInResourcepack(String packId, Component displayName, boolean required, boolean enabledByDefault);
 }

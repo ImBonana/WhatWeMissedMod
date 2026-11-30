@@ -5,6 +5,7 @@ import me.imbanana.whatwemissed.services.ClientRegistryService;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
@@ -32,5 +33,9 @@ public class ModClientRegistry {
     public static RenderPipeline registerRenderPipeline(RenderPipeline pipeline) {
         service.registerRenderPipeline(pipeline);
         return pipeline;
+    }
+
+    public static void registerBuiltInResourcepack(String packId, Component displayName, boolean required, boolean enabledByDefault) {
+        service.registerBuiltInResourcepack(packId, displayName, required, enabledByDefault);
     }
 }
