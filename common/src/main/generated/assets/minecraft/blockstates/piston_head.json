@@ -9,7 +9,7 @@
       "x": 90
     },
     "facing=down,short=false,type=what_we_missed_tacky": {
-      "model": "minecraft:block/piston_head_tacky",
+      "model": "what_we_missed:block/piston_head_tacky",
       "x": 90
     },
     "facing=down,short=true,type=normal": {
@@ -21,7 +21,7 @@
       "x": 90
     },
     "facing=down,short=true,type=what_we_missed_tacky": {
-      "model": "minecraft:block/piston_head_short_tacky",
+      "model": "what_we_missed:block/piston_head_short_tacky",
       "x": 90
     },
     "facing=east,short=false,type=normal": {
@@ -33,7 +33,7 @@
       "y": 90
     },
     "facing=east,short=false,type=what_we_missed_tacky": {
-      "model": "minecraft:block/piston_head_tacky",
+      "model": "what_we_missed:block/piston_head_tacky",
       "y": 90
     },
     "facing=east,short=true,type=normal": {
@@ -45,7 +45,7 @@
       "y": 90
     },
     "facing=east,short=true,type=what_we_missed_tacky": {
-      "model": "minecraft:block/piston_head_short_tacky",
+      "model": "what_we_missed:block/piston_head_short_tacky",
       "y": 90
     },
     "facing=north,short=false,type=normal": {
@@ -55,7 +55,7 @@
       "model": "minecraft:block/piston_head_sticky"
     },
     "facing=north,short=false,type=what_we_missed_tacky": {
-      "model": "minecraft:block/piston_head_tacky"
+      "model": "what_we_missed:block/piston_head_tacky"
     },
     "facing=north,short=true,type=normal": {
       "model": "minecraft:block/piston_head_short"
@@ -64,7 +64,7 @@
       "model": "minecraft:block/piston_head_short_sticky"
     },
     "facing=north,short=true,type=what_we_missed_tacky": {
-      "model": "minecraft:block/piston_head_short_tacky"
+      "model": "what_we_missed:block/piston_head_short_tacky"
     },
     "facing=south,short=false,type=normal": {
       "model": "minecraft:block/piston_head",
@@ -75,7 +75,7 @@
       "y": 180
     },
     "facing=south,short=false,type=what_we_missed_tacky": {
-      "model": "minecraft:block/piston_head_tacky",
+      "model": "what_we_missed:block/piston_head_tacky",
       "y": 180
     },
     "facing=south,short=true,type=normal": {
@@ -87,7 +87,7 @@
       "y": 180
     },
     "facing=south,short=true,type=what_we_missed_tacky": {
-      "model": "minecraft:block/piston_head_short_tacky",
+      "model": "what_we_missed:block/piston_head_short_tacky",
       "y": 180
     },
     "facing=up,short=false,type=normal": {
@@ -99,7 +99,7 @@
       "x": 270
     },
     "facing=up,short=false,type=what_we_missed_tacky": {
-      "model": "minecraft:block/piston_head_tacky",
+      "model": "what_we_missed:block/piston_head_tacky",
       "x": 270
     },
     "facing=up,short=true,type=normal": {
@@ -111,7 +111,7 @@
       "x": 270
     },
     "facing=up,short=true,type=what_we_missed_tacky": {
-      "model": "minecraft:block/piston_head_short_tacky",
+      "model": "what_we_missed:block/piston_head_short_tacky",
       "x": 270
     },
     "facing=west,short=false,type=normal": {
@@ -123,7 +123,7 @@
       "y": 270
     },
     "facing=west,short=false,type=what_we_missed_tacky": {
-      "model": "minecraft:block/piston_head_tacky",
+      "model": "what_we_missed:block/piston_head_tacky",
       "y": 270
     },
     "facing=west,short=true,type=normal": {
@@ -135,7 +135,7 @@
       "y": 270
     },
     "facing=west,short=true,type=what_we_missed_tacky": {
-      "model": "minecraft:block/piston_head_short_tacky",
+      "model": "what_we_missed:block/piston_head_short_tacky",
       "y": 270
     }
   }

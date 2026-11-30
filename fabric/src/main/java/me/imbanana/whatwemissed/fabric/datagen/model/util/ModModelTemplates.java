@@ -1,4 +1,4 @@
-package me.imbanana.whatwemissed.fabric.datagen.util;
+package me.imbanana.whatwemissed.fabric.datagen.model.util;
 
 import me.imbanana.whatwemissed.WhatWeMissed;
 import net.minecraft.client.data.models.model.ModelTemplate;

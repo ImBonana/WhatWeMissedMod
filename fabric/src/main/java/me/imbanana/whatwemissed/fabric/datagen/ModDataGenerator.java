@@ -1,5 +1,6 @@
 package me.imbanana.whatwemissed.fabric.datagen;
 
+import me.imbanana.whatwemissed.fabric.datagen.model.ModModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 
