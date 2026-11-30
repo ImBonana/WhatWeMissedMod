@@ -23,6 +23,7 @@
         "AbstractMinecartMixin",
         "BaseRailBlockMixin",
         "CopperGolemAiMixin",
+        "FaceAttachedHorizontalDirectionalBlockMixin",
         "MinecartChestMixin",
         "MinecartFurnaceMixin",
         "PistonBaseBlockMixin",
