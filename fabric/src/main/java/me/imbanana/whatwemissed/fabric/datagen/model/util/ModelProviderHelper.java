@@ -6,12 +6,16 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.renderer.block.dispatch.multipart.CombinedCondition;
+import net.minecraft.client.renderer.block.dispatch.multipart.Condition;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
 
 public class ModelProviderHelper {
@@ -20,6 +24,19 @@ public class ModelProviderHelper {
             case EAST -> model.with(BlockModelGenerators.Y_ROT_90);
             case SOUTH -> model.with(BlockModelGenerators.Y_ROT_180);
             case WEST -> model.with(BlockModelGenerators.Y_ROT_270);
+            case UP -> model.with(BlockModelGenerators.X_ROT_270);
+            case DOWN -> model.with(BlockModelGenerators.X_ROT_90);
+            default -> model;
+        };
+    }
+
+    public static MultiVariant rotateUpright(MultiVariant model, Direction facing) {
+        return switch (facing) {
+            case NORTH -> model.with(BlockModelGenerators.X_ROT_90);
+            case EAST -> model.with(BlockModelGenerators.X_ROT_90).with(BlockModelGenerators.Y_ROT_90);
+            case SOUTH -> model.with(BlockModelGenerators.X_ROT_90).with(BlockModelGenerators.Y_ROT_180);
+            case WEST -> model.with(BlockModelGenerators.X_ROT_90).with(BlockModelGenerators.Y_ROT_270);
+            case DOWN -> model.with(BlockModelGenerators.X_ROT_180);
             default -> model;
         };
     }
@@ -42,5 +59,11 @@ public class ModelProviderHelper {
 
     public static Identifier wrapWithModIdIf(final Identifier identifier, final String suffix, Supplier<Boolean> cond) {
         return cond.get() ? WhatWeMissed.idOf(identifier.getPath() + suffix) : identifier;
+    }
+
+    public static Condition allOf(List<Condition> conditions, Condition condition) {
+        List<Condition> terms = new ArrayList<>(conditions);
+        terms.add(condition);
+        return new CombinedCondition(CombinedCondition.Operation.AND, terms);
     }
 }

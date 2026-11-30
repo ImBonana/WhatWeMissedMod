@@ -28,7 +28,7 @@ public class ModBlocks {
     );
 
     public static final WeatheringCopperCollection<Block> COPPER_RAIL = WeatheringCopperCollection.registerBlocks(
-            ModBlockItemIds.COPPER_RAIL, ModBlocks::registerWithItem, CopperRailBlock::new, WeatheringCopperRail::new, state -> {
+            ModBlockItemIds.COPPER_RAIL, ModBlocks::registerWithItem, CopperRailBlock::new, WeatheringCopperRailBlock::new, state -> {
                 BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
                 MapColor mapColor = switch (state) {
                     case UNAFFECTED -> MapColor.COLOR_ORANGE;
@@ -41,6 +41,23 @@ public class ModBlocks {
                         .mapColor(mapColor)
                         .noCollision()
                         .strength(0.7f)
+                        .sound(SoundType.COPPER);
+            }
+    );
+    public static final WeatheringCopperCollection<Block> COPPER_PIPE = WeatheringCopperCollection.registerBlocks(
+            ModBlockItemIds.COPPER_PIPE, ModBlocks::registerWithItem, CopperPipeBlock::new, WeatheringCopperPipeBlock::new, state -> {
+                BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
+                MapColor mapColor = switch (state) {
+                    case UNAFFECTED -> MapColor.COLOR_ORANGE;
+                    case EXPOSED -> MapColor.TERRACOTTA_LIGHT_GRAY;
+                    case WEATHERED -> MapColor.WARPED_STEM;
+                    case OXIDIZED -> MapColor.WARPED_NYLIUM;
+                };
+
+                return properties
+                        .mapColor(mapColor)
+                        .requiresCorrectToolForDrops()
+                        .strength(3.0F, 6.0F)
                         .sound(SoundType.COPPER);
             }
     );

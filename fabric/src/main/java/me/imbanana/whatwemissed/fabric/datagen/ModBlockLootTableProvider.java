@@ -15,6 +15,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
     @Override
     public void generate() {
         ModBlocks.COPPER_RAIL.forEach(this::dropSelf);
+        ModBlocks.COPPER_PIPE.forEach(this::dropSelf);
         this.dropSelf(ModBlocks.RAIL_JUNCTION);
         this.dropSelf(ModBlocks.DIRECTOR_RAIL);
         this.dropSelf(ModBlocks.CONVEYOR_RAIL);

@@ -40,6 +40,10 @@ public class ModCreativeTabs {
                 });
 
                 output.accept(ModBlocks.TACKY_PISTON);
+
+                ModBlocks.COPPER_PIPE.weathering().forEach(output::accept);
+                ModBlocks.COPPER_PIPE.waxed().forEach(output::accept);
+
                 ModBlocks.woodWalls().keySet().forEach(output::accept);
             })
             .build()

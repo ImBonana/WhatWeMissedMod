@@ -6,21 +6,30 @@ import me.imbanana.whatwemissed.block.custom.RailJunctionBlock;
 import me.imbanana.whatwemissed.fabric.datagen.model.util.ModModelTemplates;
 import me.imbanana.whatwemissed.fabric.datagen.model.util.ModTextureSlots;
 import me.imbanana.whatwemissed.fabric.datagen.model.util.ModelProviderHelper;
+import me.imbanana.whatwemissed.item.ModDataComponents;
+import me.imbanana.whatwemissed.item.components.CopperStateDataComponent;
 import me.imbanana.whatwemissed.util.IDirectionalRailBlock;
 import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.renderer.item.ItemModel;
+import net.minecraft.client.renderer.item.properties.select.ComponentContents;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.RailShape;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class MinecartModelProviderHelper {
@@ -161,6 +170,43 @@ public class MinecartModelProviderHelper {
                                 .put(ModTextureSlots.RAIL_WOOD, new Material(WhatWeMissed.idOf("block/conveyor_rail_%s_wood".formatted(speed <= 0 ? "off" : "on"))))
                                 .put(ModTextureSlots.RAIL_CHAIN, new Material(WhatWeMissed.idOf("block/conveyor_rail_chain_" + speed)))
         ));
+    }
+
+    static void createMinecartCopperChestItem(ItemModelGenerators itemModelGenerators, Item item) {
+        ItemModel.Unbaked base = ItemModelUtils.plainModel(itemModelGenerators.createFlatItemModel(item, ModelTemplates.FLAT_ITEM));
+        ItemModel.Unbaked exposed = ItemModelUtils.plainModel(ModelProviderHelper.createFlatItemModelWithPrefix(itemModelGenerators, item, "exposed_", ModelTemplates.FLAT_ITEM));
+        ItemModel.Unbaked weathered = ItemModelUtils.plainModel(ModelProviderHelper.createFlatItemModelWithPrefix(itemModelGenerators, item, "weathered_", ModelTemplates.FLAT_ITEM));
+        ItemModel.Unbaked oxidized = ItemModelUtils.plainModel(ModelProviderHelper.createFlatItemModelWithPrefix(itemModelGenerators, item, "oxidized_", ModelTemplates.FLAT_ITEM));
+
+        itemModelGenerators.itemModelOutput
+                .accept(
+                        item,
+                        ItemModelUtils.select(
+                                new ComponentContents<>(ModDataComponents.COPPER_STATE),
+                                base,
+                                ItemModelUtils.when(
+                                        List.of(
+                                                new CopperStateDataComponent(WeatheringCopper.WeatherState.EXPOSED, false),
+                                                new CopperStateDataComponent(WeatheringCopper.WeatherState.EXPOSED, true)
+                                        ),
+                                        exposed
+                                ),
+                                ItemModelUtils.when(
+                                        List.of(
+                                                new CopperStateDataComponent(WeatheringCopper.WeatherState.WEATHERED, false),
+                                                new CopperStateDataComponent(WeatheringCopper.WeatherState.WEATHERED, true)
+                                        ),
+                                        weathered
+                                ),
+                                ItemModelUtils.when(
+                                        List.of(
+                                                new CopperStateDataComponent(WeatheringCopper.WeatherState.OXIDIZED, false),
+                                                new CopperStateDataComponent(WeatheringCopper.WeatherState.OXIDIZED, true)
+                                        ),
+                                        oxidized
+                                )
+                        )
+                );
     }
 
     private enum DirectionalRailStates {

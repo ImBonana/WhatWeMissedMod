@@ -1,0 +1,6 @@
+{
+  "parent": "what_we_missed:block/template_pipe_core",
+  "textures": {
+    "pipe": "what_we_missed:block/copper_pipe"
+  }
+}

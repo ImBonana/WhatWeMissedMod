@@ -3,10 +3,7 @@ package me.imbanana.whatwemissed.fabric.datagen.model;
 import me.imbanana.whatwemissed.block.ModBlocks;
 import me.imbanana.whatwemissed.block.custom.BeamBlock;
 import me.imbanana.whatwemissed.fabric.datagen.model.util.ModModelTemplates;
-import me.imbanana.whatwemissed.fabric.datagen.model.util.ModelProviderHelper;
-import me.imbanana.whatwemissed.item.ModDataComponents;
 import me.imbanana.whatwemissed.item.ModItems;
-import me.imbanana.whatwemissed.item.components.CopperStateDataComponent;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -15,12 +12,8 @@ import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.model.*;
-import net.minecraft.client.renderer.item.ItemModel;
-import net.minecraft.client.renderer.item.properties.select.ComponentContents;
 import net.minecraft.core.Direction;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.PistonType;
 import net.minecraft.world.level.block.state.properties.WallSide;
@@ -62,11 +55,16 @@ public class ModModelProvider extends FabricModelProvider {
                 ModBlocks.WARPED_STEM_BEAM
         );
         ModBlocks.woodWalls().forEach((wall, base) -> createBeam(blockModelGenerators, wall, baseTexturedWalls.contains(wall) ? base : wall));
+
+        ModBlocks.COPPER_PIPE.zipUnwaxedWaxed((unwaxed, waxed) -> {
+            PipeModelProviderHelper.createPipe(blockModelGenerators, unwaxed, unwaxed);
+            PipeModelProviderHelper.createPipe(blockModelGenerators, waxed, unwaxed);
+        });
     }
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
-        createMinecartCopperChestItem(itemModelGenerators, ModItems.COPPER_CHEST_MINECART);
+        MinecartModelProviderHelper.createMinecartCopperChestItem(itemModelGenerators, ModItems.COPPER_CHEST_MINECART);
     }
 
     @Override
@@ -101,42 +99,4 @@ public class ModModelProvider extends FabricModelProvider {
                 .with(BlockModelGenerators.condition().term(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH).term(BeamBlock.HORIZONTAL, true), horizontal.with(BlockModelGenerators.Y_ROT_180).with(BlockModelGenerators.UV_LOCK))
                 .with(BlockModelGenerators.condition().term(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST).term(BeamBlock.HORIZONTAL, true), horizontal.with(BlockModelGenerators.Y_ROT_270).with(BlockModelGenerators.UV_LOCK));
     }
-
-    private static void createMinecartCopperChestItem(ItemModelGenerators itemModelGenerators, Item item) {
-        ItemModel.Unbaked base = ItemModelUtils.plainModel(itemModelGenerators.createFlatItemModel(item, ModelTemplates.FLAT_ITEM));
-        ItemModel.Unbaked exposed = ItemModelUtils.plainModel(ModelProviderHelper.createFlatItemModelWithPrefix(itemModelGenerators, item, "exposed_", ModelTemplates.FLAT_ITEM));
-        ItemModel.Unbaked weathered = ItemModelUtils.plainModel(ModelProviderHelper.createFlatItemModelWithPrefix(itemModelGenerators, item, "weathered_", ModelTemplates.FLAT_ITEM));
-        ItemModel.Unbaked oxidized = ItemModelUtils.plainModel(ModelProviderHelper.createFlatItemModelWithPrefix(itemModelGenerators, item, "oxidized_", ModelTemplates.FLAT_ITEM));
-
-        itemModelGenerators.itemModelOutput
-                .accept(
-                        item,
-                        ItemModelUtils.select(
-                                new ComponentContents<>(ModDataComponents.COPPER_STATE),
-                                base,
-                                ItemModelUtils.when(
-                                        List.of(
-                                                new CopperStateDataComponent(WeatheringCopper.WeatherState.EXPOSED, false),
-                                                new CopperStateDataComponent(WeatheringCopper.WeatherState.EXPOSED, true)
-                                        ),
-                                        exposed
-                                ),
-                                ItemModelUtils.when(
-                                        List.of(
-                                                new CopperStateDataComponent(WeatheringCopper.WeatherState.WEATHERED, false),
-                                                new CopperStateDataComponent(WeatheringCopper.WeatherState.WEATHERED, true)
-                                        ),
-                                        weathered
-                                ),
-                                ItemModelUtils.when(
-                                        List.of(
-                                                new CopperStateDataComponent(WeatheringCopper.WeatherState.OXIDIZED, false),
-                                                new CopperStateDataComponent(WeatheringCopper.WeatherState.OXIDIZED, true)
-                                        ),
-                                        oxidized
-                                )
-                        )
-                );
-    }
-
 }

@@ -6,8 +6,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class WeatheringCopperRail extends CopperRailBlock implements WeatheringCopper {
-    public WeatheringCopperRail(WeatherState weatherState, Properties properties) {
+public class WeatheringCopperPipeBlock extends CopperPipeBlock implements WeatheringCopper {
+    public WeatheringCopperPipeBlock(WeatherState weatherState, Properties properties) {
         super(weatherState, properties);
     }
 
@@ -25,5 +25,4 @@ public class WeatheringCopperRail extends CopperRailBlock implements WeatheringC
     protected boolean isRandomlyTicking(final BlockState state) {
         return WeatheringCopper.getNext(state.getBlock()).isPresent();
     }
-
 }

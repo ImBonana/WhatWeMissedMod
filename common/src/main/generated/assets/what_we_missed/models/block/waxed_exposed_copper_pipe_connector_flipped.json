@@ -1,0 +1,6 @@
+{
+  "parent": "what_we_missed:block/template_pipe_connector_flipped",
+  "textures": {
+    "pipe": "what_we_missed:block/exposed_copper_pipe"
+  }
+}

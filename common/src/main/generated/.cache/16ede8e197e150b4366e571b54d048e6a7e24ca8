@@ -1,5 +1,6 @@
 // 26.3	-999999999-01-01T00:00:00	What We Missed/Tags for minecraft:block
 e4421d71cf1c2e5c530787c369970dd3e4d1df4a data/minecraft/tags/block/mineable/axe.json
-19d50f1f6f7b7db1e06e006f1c85b08e1ce58c56 data/minecraft/tags/block/mineable/pickaxe.json
+db3a579a3b60be77c4adf936e283e0feb1bc780d data/minecraft/tags/block/mineable/pickaxe.json
+5db05782c418cb08e5aeee97147b7a32e21b2f00 data/minecraft/tags/block/needs_stone_tool.json
 19d50f1f6f7b7db1e06e006f1c85b08e1ce58c56 data/minecraft/tags/block/rails.json
 e4421d71cf1c2e5c530787c369970dd3e4d1df4a data/minecraft/tags/block/walls.json

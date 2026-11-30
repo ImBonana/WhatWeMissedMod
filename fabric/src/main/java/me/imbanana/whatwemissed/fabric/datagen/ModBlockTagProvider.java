@@ -26,7 +26,11 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlockItemIds.RAIL_JUNCTION)
                 .add(ModBlockItemIds.DIRECTOR_RAIL)
                 .add(ModBlockItemIds.CONVEYOR_RAIL)
-                .addAll(toIds(ModBlockItemIds.COPPER_RAIL));
+                .addAll(toIds(ModBlockItemIds.COPPER_RAIL))
+                .addAll(toIds(ModBlockItemIds.COPPER_PIPE));
+
+        this.builder(BlockTags.NEEDS_STONE_TOOL)
+                .addAll(toIds(ModBlockItemIds.COPPER_PIPE));
 
         this.builder(BlockTags.RAILS)
                 .add(ModBlockItemIds.RAIL_JUNCTION)

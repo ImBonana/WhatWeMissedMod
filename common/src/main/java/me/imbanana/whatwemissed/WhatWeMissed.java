@@ -1,5 +1,6 @@
 package me.imbanana.whatwemissed;
 
+import me.imbanana.whatwemissed.block.ModBlockEntityTypes;
 import me.imbanana.whatwemissed.block.ModBlocks;
 import me.imbanana.whatwemissed.dataattachment.ModAttachments;
 import me.imbanana.whatwemissed.dataattachment.ModDataAttachmentTypes;
@@ -39,6 +40,7 @@ public final class WhatWeMissed {
         ModRegistry.whenRegistering(Registries.ENTITY_TYPE, ModEntityTypes::init);
         ModRegistry.whenRegistering(Registries.ITEM, ModItems::init);
         ModRegistry.whenRegistering(Registries.BLOCK, ModBlocks::init);
+        ModRegistry.whenRegistering(Registries.BLOCK_ENTITY_TYPE, ModBlockEntityTypes::init);
         ModRegistry.whenRegistering(Registries.CREATIVE_MODE_TAB, ModCreativeTabs::init);
     }
 

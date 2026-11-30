@@ -1,0 +1,401 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_core",
+        "x": 90
+      },
+      "when": {
+        "AND": [
+          {
+            "north": "true",
+            "south": "true"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_core",
+        "x": 90,
+        "y": 90
+      },
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "north": "false"
+              },
+              {
+                "south": "false"
+              }
+            ]
+          },
+          {
+            "east": "true",
+            "west": "true"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_core"
+      },
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "north": "false"
+              },
+              {
+                "south": "false"
+              }
+            ]
+          },
+          {
+            "OR": [
+              {
+                "east": "false"
+              },
+              {
+                "west": "false"
+              }
+            ]
+          },
+          {
+            "down": "true",
+            "up": "true"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_core",
+        "x": 90
+      },
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "north": "false"
+              },
+              {
+                "south": "false"
+              }
+            ]
+          },
+          {
+            "OR": [
+              {
+                "east": "false"
+              },
+              {
+                "west": "false"
+              }
+            ]
+          },
+          {
+            "OR": [
+              {
+                "up": "false"
+              },
+              {
+                "down": "false"
+              }
+            ]
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "south": "true"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_core",
+        "x": 90,
+        "y": 90
+      },
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "north": "false"
+              },
+              {
+                "south": "false"
+              }
+            ]
+          },
+          {
+            "OR": [
+              {
+                "east": "false"
+              },
+              {
+                "west": "false"
+              }
+            ]
+          },
+          {
+            "OR": [
+              {
+                "up": "false"
+              },
+              {
+                "down": "false"
+              }
+            ]
+          },
+          {
+            "north": "false",
+            "south": "false"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "west": "true"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_core"
+      },
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "north": "false"
+              },
+              {
+                "south": "false"
+              }
+            ]
+          },
+          {
+            "OR": [
+              {
+                "east": "false"
+              },
+              {
+                "west": "false"
+              }
+            ]
+          },
+          {
+            "OR": [
+              {
+                "up": "false"
+              },
+              {
+                "down": "false"
+              }
+            ]
+          },
+          {
+            "north": "false",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "west": "false"
+          },
+          {
+            "OR": [
+              {
+                "up": "true"
+              },
+              {
+                "down": "true"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_core"
+      },
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "north": "false"
+              },
+              {
+                "south": "false"
+              }
+            ]
+          },
+          {
+            "OR": [
+              {
+                "east": "false"
+              },
+              {
+                "west": "false"
+              }
+            ]
+          },
+          {
+            "OR": [
+              {
+                "up": "false"
+              },
+              {
+                "down": "false"
+              }
+            ]
+          },
+          {
+            "north": "false",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "west": "false"
+          },
+          {
+            "down": "false",
+            "up": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_connector"
+      },
+      "when": {
+        "is_opening": "!north",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_mouth"
+      },
+      "when": {
+        "is_opening": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_connector",
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "is_opening": "!east"
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_mouth",
+        "y": 90
+      },
+      "when": {
+        "is_opening": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_connector_flipped",
+        "y": 180
+      },
+      "when": {
+        "is_opening": "!south",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_mouth",
+        "y": 180
+      },
+      "when": {
+        "is_opening": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_connector_flipped",
+        "y": 270
+      },
+      "when": {
+        "is_opening": "!west",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_mouth",
+        "y": 270
+      },
+      "when": {
+        "is_opening": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_connector",
+        "x": 270
+      },
+      "when": {
+        "is_opening": "!up",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_mouth",
+        "x": 270
+      },
+      "when": {
+        "is_opening": "up"
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_connector_flipped",
+        "x": 90
+      },
+      "when": {
+        "down": "true",
+        "is_opening": "!down"
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/exposed_copper_pipe_mouth",
+        "x": 90
+      },
+      "when": {
+        "is_opening": "down"
+      }
+    }
+  ]
+}
