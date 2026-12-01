@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import me.imbanana.whatwemissed.WhatWeMissed;
+import me.imbanana.whatwemissed.WhatWeMissedClient;
 import me.imbanana.whatwemissed.entity.ModEntityModelLayers;
 import me.imbanana.whatwemissed.entity.model.ModAbstractMinecartModel;
 import me.imbanana.whatwemissed.util.ChainedCartLinkSide;
@@ -26,7 +27,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.minecart.MinecartChest;
 import net.minecraft.world.phys.Vec3;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -34,8 +37,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(AbstractMinecartRenderer.class)
 public abstract class AbstractMinecartRendererMixin<T extends AbstractMinecart, S extends MinecartRenderState> extends EntityRenderer<T, S> {
-    @Unique
-    private static final Identifier TEXTURE = WhatWeMissed.idOf("textures/entity/minecart/minecart.png");
+    @Shadow
+    @Final
+    private static Identifier MINECART_LOCATION;
 
     @Unique
     private static final double CART_END_OFFSET = 0.55;
@@ -90,8 +94,12 @@ public abstract class AbstractMinecartRendererMixin<T extends AbstractMinecart, 
             )
     )
     private void changeMinecartModel(SubmitNodeCollector instance, Model model, Object o, PoseStack poseStack, Identifier identifier, int i, int j, int k, Operation<Void> original, @Local(argsOnly = true) S state) {
-        poseStack.translate(0, -1.211, 0);
-        instance.submitModel(this.newModel, state, poseStack, TEXTURE, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+        if (WhatWeMissedClient.isResourcePackLoaded()) {
+            poseStack.translate(0, -1.211, 0);
+            instance.submitModel(this.newModel, state, poseStack, MINECART_LOCATION, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+            return;
+        }
+        original.call(instance, model, o, poseStack, identifier, i, j, k);
     }
 
     @Inject(

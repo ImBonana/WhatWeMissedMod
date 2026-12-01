@@ -6,11 +6,15 @@ import me.imbanana.whatwemissed.network.ModClientNetwork;
 import me.imbanana.whatwemissed.registry.ModClientRegistry;
 import me.imbanana.whatwemissed.render.ModRenderPipelines;
 import me.imbanana.whatwemissed.services.ClientPlatformBootstrap;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackResources;
 
 import java.util.ServiceLoader;
 
 public class WhatWeMissedClient {
+    public static final String RESOURCE_PACK_ID = "wwm_visuals";
+
     public static void init() {
         ClientPlatformBootstrap services = ServiceLoader.load(ClientPlatformBootstrap.class)
                 .findFirst()
@@ -25,10 +29,16 @@ public class WhatWeMissedClient {
         ModClientRegistry.whenRegisteringEntityRenderers(ModEntityRenderers::registerRenderers);
 
         ModClientRegistry.registerBuiltInResourcepack(
-                "wwm_visuals",
+                RESOURCE_PACK_ID,
                 Component.literal("What We Missed: Visuals"),
                 false,
                 false
         );
+    }
+
+    public static boolean isResourcePackLoaded() {
+        return Minecraft.getInstance().getResourceManager().listPacks()
+                .map(PackResources::packId)
+                .anyMatch(id -> id.contains(WhatWeMissed.MOD_ID + ":") && id.endsWith(RESOURCE_PACK_ID));
     }
 }
