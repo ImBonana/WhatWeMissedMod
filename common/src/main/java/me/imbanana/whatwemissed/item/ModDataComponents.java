@@ -7,8 +7,6 @@ import me.imbanana.whatwemissed.registry.ModRegistry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 
-import java.util.function.Supplier;
-
 public class ModDataComponents {
     public static final DataComponentType<MinecartFurnaceFuelDataComponent> MINECART_FURNACE_FUEL = register(
             "minecart_furnace_fuel",

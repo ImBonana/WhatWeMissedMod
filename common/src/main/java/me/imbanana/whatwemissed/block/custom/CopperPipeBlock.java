@@ -4,8 +4,6 @@ import com.google.common.collect.ImmutableMap;
 import com.mojang.math.OctahedralGroup;
 import me.imbanana.whatwemissed.block.ModBlockEntityTypes;
 import me.imbanana.whatwemissed.block.blockentity.CopperPipeBlockEntity;
-import net.minecraft.client.data.models.BlockModelGenerators;
-import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;

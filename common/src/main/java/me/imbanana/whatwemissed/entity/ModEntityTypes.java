@@ -8,8 +8,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
-import java.util.function.Supplier;
-
 public class ModEntityTypes {
     public static final EntityType<MinecartCopperChestEntity> COPPER_CHEST_MINECART = register(
             ModEntityTypeIds.COPPER_CHEST_MINECART,

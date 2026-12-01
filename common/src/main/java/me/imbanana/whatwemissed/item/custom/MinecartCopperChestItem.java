@@ -3,7 +3,6 @@ package me.imbanana.whatwemissed.item.custom;
 import me.imbanana.whatwemissed.item.ModDataComponents;
 import me.imbanana.whatwemissed.item.components.CopperStateDataComponent;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;

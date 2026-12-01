@@ -3,20 +3,14 @@ package me.imbanana.whatwemissed.block.blockentity;
 import me.imbanana.whatwemissed.block.ModBlockEntityTypes;
 import me.imbanana.whatwemissed.block.custom.CopperPipeBlock;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
-
-import java.util.Optional;
 
 public class CopperPipeBlockEntity extends BlockEntity {
 

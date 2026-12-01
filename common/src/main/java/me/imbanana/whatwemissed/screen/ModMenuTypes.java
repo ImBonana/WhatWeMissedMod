@@ -8,8 +8,6 @@ import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 
-import java.util.function.Supplier;
-
 public class ModMenuTypes {
     public static final MenuType<MinecartFurnaceMenu> MINECART_FURNACE = register("minecart_furnace", MinecartFurnaceMenu::new);
 

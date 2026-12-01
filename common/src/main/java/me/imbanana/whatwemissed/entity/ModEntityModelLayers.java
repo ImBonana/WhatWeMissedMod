@@ -5,7 +5,6 @@ import me.imbanana.whatwemissed.entity.model.ModAbstractMinecartModel;
 import me.imbanana.whatwemissed.registry.ModClientRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.cart.MinecartModel;
-import net.minecraft.client.renderer.entity.EntityRenderers;
 
 public class ModEntityModelLayers {
     public static final ModelLayerLocation MINECART = createMain("minecart");

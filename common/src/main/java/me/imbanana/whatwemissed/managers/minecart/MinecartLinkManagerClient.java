@@ -4,7 +4,6 @@ import me.imbanana.whatwemissed.network.ModClientNetwork;
 import me.imbanana.whatwemissed.network.payload.LinkMinecartPayloadC2S;
 import me.imbanana.whatwemissed.network.payload.UnlinkMinecartPayloadC2S;
 import me.imbanana.whatwemissed.util.ChainedCartLinkSide;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
