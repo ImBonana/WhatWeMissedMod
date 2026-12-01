@@ -11,6 +11,7 @@ public class ModEventsFabric {
         DefaultItemComponentEvents.MODIFY.register(context -> ModEvents.modifyDefaultItemComponents((item, modifyConsumer) -> context.modify(item, modifyConsumer::modify)));
 
         OxidizableBlocksRegistry.registerWeatheringCopperBlocks(ModBlocks.COPPER_RAIL);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(ModBlocks.COPPER_PIPE);
 
         BlockTransformerHelper.registerStripping(ModBlocks.OAK_BEAM, ModBlocks.STRIPPED_OAK_BEAM);
         BlockTransformerHelper.registerStripping(ModBlocks.SPRUCE_BEAM, ModBlocks.STRIPPED_SPRUCE_BEAM);

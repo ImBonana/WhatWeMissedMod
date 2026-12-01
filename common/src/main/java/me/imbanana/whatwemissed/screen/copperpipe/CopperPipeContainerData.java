@@ -11,6 +11,8 @@ public class CopperPipeContainerData extends SimpleContainerData {
 
     public CopperPipeContainerData() {
         super(DATA_SIZE);
+        this.setInputFilterMode(FilterMode.BLACKLIST);
+        this.setOutputFilterMode(FilterMode.BLACKLIST);
     }
 
     public void setInputFilterMode(FilterMode mode) {

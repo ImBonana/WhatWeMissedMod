@@ -1,6 +1,7 @@
 package me.imbanana.whatwemissed.block.custom;
 
 import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.Maps;
 import com.mojang.math.OctahedralGroup;
 import me.imbanana.whatwemissed.block.ModBlockEntityTypes;
 import me.imbanana.whatwemissed.block.blockentity.CopperPipeBlockEntity;
@@ -13,10 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.WeatheringCopper;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -24,6 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
@@ -33,18 +32,23 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class CopperPipeBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final EnumProperty<PipeOpening> OPENING = EnumProperty.create("is_opening", PipeOpening.class);
-    public static final ImmutableMap<Direction, BooleanProperty> PIPE_BY_DIRECTION = ImmutableMap.of(
-            Direction.NORTH, BooleanProperty.create("north"),
-            Direction.EAST, BooleanProperty.create("east"),
-            Direction.SOUTH, BooleanProperty.create("south"),
-            Direction.WEST, BooleanProperty.create("west"),
-            Direction.UP, BooleanProperty.create("up"),
-            Direction.DOWN, BooleanProperty.create("down")
+    public static final BooleanProperty NORTH = BlockStateProperties.NORTH;
+    public static final BooleanProperty EAST = BlockStateProperties.EAST;
+    public static final BooleanProperty SOUTH = BlockStateProperties.SOUTH;
+    public static final BooleanProperty WEST = BlockStateProperties.WEST;
+    public static final BooleanProperty UP = BlockStateProperties.UP;
+    public static final BooleanProperty DOWN = BlockStateProperties.DOWN;
+    public static final Map<Direction, BooleanProperty> PIPE_BY_DIRECTION = ImmutableMap.copyOf(
+            Maps.newEnumMap(Map.of(Direction.NORTH, NORTH, Direction.EAST, EAST, Direction.SOUTH, SOUTH, Direction.WEST, WEST, Direction.UP, UP, Direction.DOWN, DOWN))
     );
 
     public static final VoxelShape CORE_SHAPE = Block.box(2, 2, 2, 14, 14, 14);
@@ -66,6 +70,14 @@ public class CopperPipeBlock extends BaseEntityBlock implements SimpleWaterlogge
         }
 
         this.registerDefaultState(defaultState);
+    }
+
+    public void markPipeDirty(Level level, BlockPos pipePos) {
+        CopperPipeBlock.forEachOpeningInTheNetwork(level, pipePos, pos -> {
+            if (level.getBlockEntity(pos) instanceof CopperPipeBlockEntity entity) {
+                entity.clearConnectionCache();
+            }
+        });
     }
 
     @Override
@@ -106,14 +118,24 @@ public class CopperPipeBlock extends BaseEntityBlock implements SimpleWaterlogge
         return (level1, pos, state, entity) -> ((CopperPipeBlockEntity) entity).tickServer();
     }
 
-    public static void setOpening(Level level, BlockPos pos, PipeOpening opening) {
-        BlockState state = level.getBlockState(pos);
-        if (state.getValue(OPENING) == opening) return;
+    @Override
+    public boolean shouldChangedStateKeepBlockEntity(BlockState oldState) {
+        return oldState.getBlock() instanceof CopperPipeBlock;
+    }
 
-        level.setBlockAndUpdate(pos, state.setValue(OPENING, opening));
+    public BlockState setOpening(Level level, BlockPos pos, PipeOpening opening) {
+        BlockState state = level.getBlockState(pos);
+        if (state.getValue(OPENING) == opening) return state;
+
+        state = state.setValue(OPENING, opening);
+
+        level.setBlockAndUpdate(pos, state);
+        this.markPipeDirty(level, pos);
         if (opening == PipeOpening.NONE) {
             level.removeBlockEntity(pos);
         }
+
+        return state;
     }
 
     @Override
@@ -132,7 +154,7 @@ public class CopperPipeBlock extends BaseEntityBlock implements SimpleWaterlogge
         return InteractionResult.SUCCESS;
     }
 
-    private static @Nullable Direction getClickedDirection(BlockState state, BlockPos pos, Vec3 hitLocation) {
+    private @Nullable Direction getClickedDirection(BlockState state, BlockPos pos, Vec3 hitLocation) {
         Vec3 localHit = hitLocation.subtract(Vec3.atLowerCornerOf(pos));
         Direction openingDirection = state.getValue(OPENING).getDirection();
 
@@ -163,6 +185,7 @@ public class CopperPipeBlock extends BaseEntityBlock implements SimpleWaterlogge
         BlockState newState = this.connectionState(level, pos, state);
         if (newState != state) {
             level.setBlockAndUpdate(pos, newState);
+            this.markPipeDirty(level, pos);
         }
     }
 
@@ -173,11 +196,12 @@ public class CopperPipeBlock extends BaseEntityBlock implements SimpleWaterlogge
             if (!level.isLoaded(neighbourPos)) {
                 continue;
             }
-            boolean connected = level.getBlockState(neighbourPos).is(this) || isInventory(level, neighbourPos);
+            boolean connected = level.getBlockState(neighbourPos).getBlock() instanceof CopperPipeBlock || isValidContainer(level, neighbourPos);
 
             PipeOpening opening = result.getValue(OPENING);
             if (opening.getDirection() == entry.getKey() && (!connected || level.getBlockState(neighbourPos).getBlock() instanceof CopperPipeBlock)) {
                 setOpening(level, pos, PipeOpening.NONE);
+                result = result.setValue(OPENING, PipeOpening.NONE);
             }
 
             result = result.setValue(entry.getValue(), connected);
@@ -190,9 +214,27 @@ public class CopperPipeBlock extends BaseEntityBlock implements SimpleWaterlogge
         return this.connectionState(context.getLevel(), context.getClickedPos(), this.defaultBlockState());
     }
 
+    public boolean isValidContainer(Level level, BlockPos pos) {
+        return isInventory(level, pos);
+    }
+
     private static boolean isInventory(final Level level, final BlockPos pos) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         return !(blockEntity instanceof CopperPipeBlockEntity) && level.getBlockEntity(pos) instanceof Container;
+    }
+
+    public static @Nullable Container getContainer(Level level, BlockPos pos) {
+        if (!level.isLoaded(pos) || !isInventory(level, pos)) return null;
+
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof ChestBlock chest) {
+            boolean isDouble = state.getValue(ChestBlock.TYPE) != ChestType.SINGLE;
+            if (isDouble && !level.isLoaded(ChestBlock.getConnectedBlockPos(pos, state))) return null;
+
+            return ChestBlock.getContainer(chest, state, level, pos, true);
+        }
+
+        return level.getBlockEntity(pos) instanceof Container container ? container : null;
     }
 
     @Override
@@ -200,6 +242,58 @@ public class CopperPipeBlock extends BaseEntityBlock implements SimpleWaterlogge
         super.createBlockStateDefinition(builder);
         builder.add(WATERLOGGED, OPENING);
         builder.add(PIPE_BY_DIRECTION.values().toArray(BooleanProperty[]::new));
+    }
+
+    public boolean isConnectTo(BlockState pipe, BlockPos pipePos, BlockPos blockPos) {
+        BlockPos rel = blockPos.subtract(pipePos);
+        Direction direction = Direction.getApproximateNearest(rel.getX(), rel.getY(), rel.getZ());
+        return isConnected(pipe, direction);
+    }
+
+    public boolean isConnected(BlockState pipe, Direction direction) {
+        return pipe.getValue(PIPE_BY_DIRECTION.get(direction));
+    }
+
+    public BlockPos getConnectedContainerPos(BlockState state, BlockPos pos) {
+        Direction direction = state.getValue(OPENING).getDirection();
+        if (direction == null) return null;
+        return pos.relative(direction);
+    }
+
+    public static void forEachOpeningInTheNetwork(Level level, BlockPos startPos, Consumer<BlockPos> consumer) {
+        BlockState state = level.getBlockState(startPos);
+        if (!(state.getBlock() instanceof CopperPipeBlock pipe)) return;
+
+        HashSet<BlockPos> visited = new HashSet<>(List.of(startPos));
+        LinkedList<BlockPos> queue = new LinkedList<>();
+
+        for (Direction dir : Direction.values()) {
+            if (!pipe.isConnected(state, dir)) continue;
+            BlockPos next = startPos.relative(dir);
+            if (!visited.contains(next) && !queue.contains(next)) {
+                visited.add(next);
+                queue.add(next);
+            }
+        }
+
+        while (!queue.isEmpty()) {
+            BlockPos pos = queue.removeFirst();
+            BlockState currentState = level.getBlockState(pos);
+            if (currentState.getBlock() instanceof CopperPipeBlock) {
+                for (Direction dir : Direction.values()) {
+                    if (!pipe.isConnected(currentState, dir)) continue;
+                    BlockPos next = pos.relative(dir);
+                    if (!visited.contains(next) && !queue.contains(next)) {
+                        visited.add(next);
+                        queue.add(next);
+                    }
+                }
+            }
+        }
+
+        for (BlockPos pos : visited) {
+            consumer.accept(pos);
+        }
     }
 
     public enum PipeOpening implements StringRepresentable {
