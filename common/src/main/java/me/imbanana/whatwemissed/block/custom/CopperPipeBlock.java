@@ -118,16 +118,15 @@ public class CopperPipeBlock extends BaseEntityBlock implements SimpleWaterlogge
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (!player.isShiftKeyDown()) return InteractionResult.PASS;
         Direction clickedDirection = getClickedDirection(state, pos, hitResult.getLocation());
         if (clickedDirection == null) return InteractionResult.PASS;
         if (!isInventory(level, pos.relative(clickedDirection))) return InteractionResult.FAIL;
         if (level.isClientSide()) return InteractionResult.SUCCESS;
 
-        if (state.getValue(OPENING) != PipeOpening.NONE) {
-            setOpening(level, pos, PipeOpening.NONE);
-        } else {
-            setOpening(level, pos, PipeOpening.fromDirection(clickedDirection));
+        if (player.isShiftKeyDown()) {
+            setOpening(level, pos, state.getValue(OPENING) != PipeOpening.NONE ? PipeOpening.NONE : PipeOpening.fromDirection(clickedDirection));
+        } else if (level.getBlockEntity(pos) instanceof CopperPipeBlockEntity pipe) {
+            player.openMenu(pipe);
         }
 
         return InteractionResult.SUCCESS;

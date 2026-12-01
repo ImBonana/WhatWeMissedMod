@@ -17,6 +17,7 @@ accessible method net/minecraft/world/entity/vehicle/minecart/AbstractMinecart c
 accessible method net/minecraft/world/entity/vehicle/minecart/NewMinecartBehavior$TrackIteration <init> ()V
 accessible method net/minecraft/world/level/block/Blocks pistonProperties ()Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
 accessible method net/minecraft/client/data/models/model/TextureSlot create (Ljava/lang/String;Lnet/minecraft/client/data/models/model/TextureSlot;)Lnet/minecraft/client/data/models/model/TextureSlot;
+accessible method net/minecraft/client/gui/components/Checkbox <init> (IIILnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/Font;ZLnet/minecraft/client/gui/components/Checkbox$OnValueChange;)V
 
 extendable method net/minecraft/world/entity/vehicle/minecart/NewMinecartBehavior setRotation (FF)V
 extendable method net/minecraft/world/entity/vehicle/minecart/NewMinecartBehavior calculateBoostTrackSpeed (Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/phys/Vec3;

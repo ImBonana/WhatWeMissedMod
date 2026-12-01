@@ -1,5 +1,6 @@
 package me.imbanana.whatwemissed.screen;
 
+import me.imbanana.whatwemissed.screen.copperpipe.CopperPipeScreen;
 import me.imbanana.whatwemissed.screen.minecartfurnace.MinecartFurnaceScreen;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.Screen;
@@ -10,6 +11,7 @@ import net.minecraft.world.inventory.MenuType;
 public class ModScreens {
     public static void registerAll(Registrar registrar) {
         registrar.register(ModMenuTypes.MINECART_FURNACE, MinecartFurnaceScreen::new);
+        registrar.register(ModMenuTypes.COPPER_PIPE, CopperPipeScreen::new);
     }
 
     @FunctionalInterface
