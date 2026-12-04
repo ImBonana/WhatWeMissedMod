@@ -287,6 +287,44 @@
     },
     {
       "apply": {
+        "model": "what_we_missed:block/oxidized_copper_pipe_connector_flipped",
+        "x": 90
+      },
+      "when": {
+        "down": "true",
+        "is_opening": "!down"
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/oxidized_copper_pipe_mouth",
+        "x": 90
+      },
+      "when": {
+        "is_opening": "down"
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/oxidized_copper_pipe_connector",
+        "x": 270
+      },
+      "when": {
+        "is_opening": "!up",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "what_we_missed:block/oxidized_copper_pipe_mouth",
+        "x": 270
+      },
+      "when": {
+        "is_opening": "up"
+      }
+    },
+    {
+      "apply": {
         "model": "what_we_missed:block/oxidized_copper_pipe_connector"
       },
       "when": {
@@ -300,25 +338,6 @@
       },
       "when": {
         "is_opening": "north"
-      }
-    },
-    {
-      "apply": {
-        "model": "what_we_missed:block/oxidized_copper_pipe_connector",
-        "y": 90
-      },
-      "when": {
-        "east": "true",
-        "is_opening": "!east"
-      }
-    },
-    {
-      "apply": {
-        "model": "what_we_missed:block/oxidized_copper_pipe_mouth",
-        "y": 90
-      },
-      "when": {
-        "is_opening": "east"
       }
     },
     {
@@ -362,39 +381,20 @@
     {
       "apply": {
         "model": "what_we_missed:block/oxidized_copper_pipe_connector",
-        "x": 270
+        "y": 90
       },
       "when": {
-        "is_opening": "!up",
-        "up": "true"
+        "east": "true",
+        "is_opening": "!east"
       }
     },
     {
       "apply": {
         "model": "what_we_missed:block/oxidized_copper_pipe_mouth",
-        "x": 270
+        "y": 90
       },
       "when": {
-        "is_opening": "up"
-      }
-    },
-    {
-      "apply": {
-        "model": "what_we_missed:block/oxidized_copper_pipe_connector_flipped",
-        "x": 90
-      },
-      "when": {
-        "down": "true",
-        "is_opening": "!down"
-      }
-    },
-    {
-      "apply": {
-        "model": "what_we_missed:block/oxidized_copper_pipe_mouth",
-        "x": 90
-      },
-      "when": {
-        "is_opening": "down"
+        "is_opening": "east"
       }
     }
   ]

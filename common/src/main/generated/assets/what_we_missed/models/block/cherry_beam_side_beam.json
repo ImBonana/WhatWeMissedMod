@@ -1,0 +1,6 @@
+{
+  "parent": "what_we_missed:block/template_wall_side_beam",
+  "textures": {
+    "wall": "minecraft:block/cherry_log"
+  }
+}
