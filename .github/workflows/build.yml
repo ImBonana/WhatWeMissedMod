@@ -40,6 +40,17 @@ jobs:
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
 
+      - name: check generated resources
+        run: |
+          ./gradlew :fabric:runDatagen
+          changes=$(git status --porcelain -- common/src/main/generated ':!*.png' ':!common/src/main/generated/.cache')
+          if [ -n "$changes" ]; then
+            echo "::error::Generated resources are out of date. Run ./gradlew :fabric:runDatagen and commit the result."
+            echo "$changes"
+            git diff -- common/src/main/generated ':!*.png' ':!common/src/main/generated/.cache'
+            exit 1
+          fi
+
       - name: build
         run: ./gradlew build
 
