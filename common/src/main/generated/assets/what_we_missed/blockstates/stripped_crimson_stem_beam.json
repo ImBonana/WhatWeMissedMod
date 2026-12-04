@@ -5,8 +5,8 @@
         "model": "what_we_missed:block/stripped_crimson_stem_beam_post"
       },
       "when": {
-        "horizontal": "false",
-        "up": "tall"
+        "axis": "y",
+        "up": "true"
       }
     },
     {
@@ -15,7 +15,7 @@
         "uvlock": true
       },
       "when": {
-        "horizontal": "false",
+        "axis": "y",
         "north": "low"
       }
     },
@@ -26,8 +26,8 @@
         "y": 90
       },
       "when": {
-        "east": "low",
-        "horizontal": "false"
+        "axis": "y",
+        "east": "low"
       }
     },
     {
@@ -37,7 +37,7 @@
         "y": 180
       },
       "when": {
-        "horizontal": "false",
+        "axis": "y",
         "south": "low"
       }
     },
@@ -48,7 +48,7 @@
         "y": 270
       },
       "when": {
-        "horizontal": "false",
+        "axis": "y",
         "west": "low"
       }
     },
@@ -58,7 +58,7 @@
         "uvlock": true
       },
       "when": {
-        "horizontal": "false",
+        "axis": "y",
         "north": "tall"
       }
     },
@@ -69,8 +69,8 @@
         "y": 90
       },
       "when": {
-        "east": "tall",
-        "horizontal": "false"
+        "axis": "y",
+        "east": "tall"
       }
     },
     {
@@ -80,7 +80,7 @@
         "y": 180
       },
       "when": {
-        "horizontal": "false",
+        "axis": "y",
         "south": "tall"
       }
     },
@@ -91,7 +91,7 @@
         "y": 270
       },
       "when": {
-        "horizontal": "false",
+        "axis": "y",
         "west": "tall"
       }
     },
@@ -136,7 +136,8 @@
         "x": 270
       },
       "when": {
-        "up": "connector"
+        "axis": "x|z",
+        "up": "true"
       }
     },
     {
@@ -145,7 +146,8 @@
         "x": 90
       },
       "when": {
-        "down": "connector"
+        "axis": "x|z",
+        "down": "true"
       }
     },
     {
@@ -153,8 +155,7 @@
         "model": "what_we_missed:block/stripped_crimson_stem_beam"
       },
       "when": {
-        "facing": "north",
-        "horizontal": "true"
+        "axis": "z"
       }
     },
     {
@@ -163,28 +164,7 @@
         "y": 90
       },
       "when": {
-        "facing": "east",
-        "horizontal": "true"
-      }
-    },
-    {
-      "apply": {
-        "model": "what_we_missed:block/stripped_crimson_stem_beam",
-        "y": 180
-      },
-      "when": {
-        "facing": "south",
-        "horizontal": "true"
-      }
-    },
-    {
-      "apply": {
-        "model": "what_we_missed:block/stripped_crimson_stem_beam",
-        "y": 270
-      },
-      "when": {
-        "facing": "west",
-        "horizontal": "true"
+        "axis": "x"
       }
     }
   ]

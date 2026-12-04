@@ -15,7 +15,6 @@ import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.PistonType;
 
 import java.util.*;
@@ -86,24 +85,22 @@ public class ModModelProvider extends FabricModelProvider {
 
     private static BlockModelDefinitionGenerator createBeamDefinition(final Block block, final MultiVariant post, final MultiVariant lowSide, final MultiVariant tallSide, final MultiVariant connector, final MultiVariant horizontal) {
         return MultiPartGenerator.multiPart(block)
-                .with(BlockModelGenerators.condition().term(BeamBlock.UP, BeamSide.TALL).term(BeamBlock.HORIZONTAL, false), post)
-                .with(BlockModelGenerators.condition().term(BeamBlock.NORTH, BeamSide.LOW).term(BeamBlock.HORIZONTAL, false), lowSide.with(BlockModelGenerators.UV_LOCK))
-                .with(BlockModelGenerators.condition().term(BeamBlock.EAST, BeamSide.LOW).term(BeamBlock.HORIZONTAL, false), lowSide.with(BlockModelGenerators.Y_ROT_90).with(BlockModelGenerators.UV_LOCK))
-                .with(BlockModelGenerators.condition().term(BeamBlock.SOUTH, BeamSide.LOW).term(BeamBlock.HORIZONTAL, false), lowSide.with(BlockModelGenerators.Y_ROT_180).with(BlockModelGenerators.UV_LOCK))
-                .with(BlockModelGenerators.condition().term(BeamBlock.WEST, BeamSide.LOW).term(BeamBlock.HORIZONTAL, false), lowSide.with(BlockModelGenerators.Y_ROT_270).with(BlockModelGenerators.UV_LOCK))
-                .with(BlockModelGenerators.condition().term(BeamBlock.NORTH, BeamSide.TALL).term(BeamBlock.HORIZONTAL, false), tallSide.with(BlockModelGenerators.UV_LOCK))
-                .with(BlockModelGenerators.condition().term(BeamBlock.EAST, BeamSide.TALL).term(BeamBlock.HORIZONTAL, false), tallSide.with(BlockModelGenerators.Y_ROT_90).with(BlockModelGenerators.UV_LOCK))
-                .with(BlockModelGenerators.condition().term(BeamBlock.SOUTH, BeamSide.TALL).term(BeamBlock.HORIZONTAL, false), tallSide.with(BlockModelGenerators.Y_ROT_180).with(BlockModelGenerators.UV_LOCK))
-                .with(BlockModelGenerators.condition().term(BeamBlock.WEST, BeamSide.TALL).term(BeamBlock.HORIZONTAL, false), tallSide.with(BlockModelGenerators.Y_ROT_270).with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BeamBlock.UP, true).term(BeamBlock.AXIS, Direction.Axis.Y), post)
+                .with(BlockModelGenerators.condition().term(BeamBlock.NORTH, BeamSide.LOW).term(BeamBlock.AXIS, Direction.Axis.Y), lowSide.with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BeamBlock.EAST, BeamSide.LOW).term(BeamBlock.AXIS, Direction.Axis.Y), lowSide.with(BlockModelGenerators.Y_ROT_90).with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BeamBlock.SOUTH, BeamSide.LOW).term(BeamBlock.AXIS, Direction.Axis.Y), lowSide.with(BlockModelGenerators.Y_ROT_180).with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BeamBlock.WEST, BeamSide.LOW).term(BeamBlock.AXIS, Direction.Axis.Y), lowSide.with(BlockModelGenerators.Y_ROT_270).with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BeamBlock.NORTH, BeamSide.TALL).term(BeamBlock.AXIS, Direction.Axis.Y), tallSide.with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BeamBlock.EAST, BeamSide.TALL).term(BeamBlock.AXIS, Direction.Axis.Y), tallSide.with(BlockModelGenerators.Y_ROT_90).with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BeamBlock.SOUTH, BeamSide.TALL).term(BeamBlock.AXIS, Direction.Axis.Y), tallSide.with(BlockModelGenerators.Y_ROT_180).with(BlockModelGenerators.UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BeamBlock.WEST, BeamSide.TALL).term(BeamBlock.AXIS, Direction.Axis.Y), tallSide.with(BlockModelGenerators.Y_ROT_270).with(BlockModelGenerators.UV_LOCK))
                 .with(BlockModelGenerators.condition().term(BeamBlock.NORTH, BeamSide.CONNECTOR), connector)
                 .with(BlockModelGenerators.condition().term(BeamBlock.EAST, BeamSide.CONNECTOR), connector.with(BlockModelGenerators.Y_ROT_90))
                 .with(BlockModelGenerators.condition().term(BeamBlock.SOUTH, BeamSide.CONNECTOR), connector.with(BlockModelGenerators.Y_ROT_180))
                 .with(BlockModelGenerators.condition().term(BeamBlock.WEST, BeamSide.CONNECTOR), connector.with(BlockModelGenerators.Y_ROT_270))
-                .with(BlockModelGenerators.condition().term(BeamBlock.UP, BeamSide.CONNECTOR), connector.with(BlockModelGenerators.X_ROT_270))
-                .with(BlockModelGenerators.condition().term(BeamBlock.DOWN, BeamSide.CONNECTOR), connector.with(BlockModelGenerators.X_ROT_90))
-                .with(BlockModelGenerators.condition().term(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH).term(BeamBlock.HORIZONTAL, true), horizontal)
-                .with(BlockModelGenerators.condition().term(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST).term(BeamBlock.HORIZONTAL, true), horizontal.with(BlockModelGenerators.Y_ROT_90))
-                .with(BlockModelGenerators.condition().term(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH).term(BeamBlock.HORIZONTAL, true), horizontal.with(BlockModelGenerators.Y_ROT_180))
-                .with(BlockModelGenerators.condition().term(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST).term(BeamBlock.HORIZONTAL, true), horizontal.with(BlockModelGenerators.Y_ROT_270));
+                .with(BlockModelGenerators.condition().term(BeamBlock.UP, true).term(BeamBlock.AXIS, Direction.Axis.X, Direction.Axis.Z), connector.with(BlockModelGenerators.X_ROT_270))
+                .with(BlockModelGenerators.condition().term(BeamBlock.DOWN, true).term(BeamBlock.AXIS, Direction.Axis.X, Direction.Axis.Z), connector.with(BlockModelGenerators.X_ROT_90))
+                .with(BlockModelGenerators.condition().term(BeamBlock.AXIS, Direction.Axis.Z), horizontal)
+                .with(BlockModelGenerators.condition().term(BeamBlock.AXIS, Direction.Axis.X), horizontal.with(BlockModelGenerators.Y_ROT_90));
     }
 }

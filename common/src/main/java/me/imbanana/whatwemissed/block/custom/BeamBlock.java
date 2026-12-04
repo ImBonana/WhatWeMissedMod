@@ -29,16 +29,15 @@ import java.util.Map;
 import java.util.function.Function;
 
 public class BeamBlock extends Block implements SimpleWaterloggedBlock {
-    public static final EnumProperty<BeamSide> UP = EnumProperty.create("up", BeamSide.class, BeamSide.CONNECTOR, BeamSide.NONE, BeamSide.TALL);
-    public static final EnumProperty<BeamSide> DOWN = EnumProperty.create("down", BeamSide.class, BeamSide.CONNECTOR, BeamSide.NONE);
+    public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
+    public static final BooleanProperty UP = BlockStateProperties.UP;
+    public static final BooleanProperty DOWN = BlockStateProperties.DOWN;
     public static final EnumProperty<BeamSide> EAST = EnumProperty.create("east", BeamSide.class);
     public static final EnumProperty<BeamSide> NORTH = EnumProperty.create("north", BeamSide.class);
     public static final EnumProperty<BeamSide> SOUTH = EnumProperty.create("south", BeamSide.class);
     public static final EnumProperty<BeamSide> WEST = EnumProperty.create("west", BeamSide.class);
-    public static final BooleanProperty HORIZONTAL =  BooleanProperty.create("horizontal");
-    public static final EnumProperty<Direction> HORIZONTAL_FACING =  BlockStateProperties.HORIZONTAL_FACING;
     public static final Map<Direction, EnumProperty<BeamSide>> PROPERTY_BY_DIRECTION = ImmutableMap.copyOf(
-            Maps.newEnumMap(Map.of(Direction.NORTH, NORTH, Direction.EAST, EAST, Direction.SOUTH, SOUTH, Direction.WEST, WEST, Direction.UP, UP, Direction.DOWN, DOWN))
+            Maps.newEnumMap(Map.of(Direction.NORTH, NORTH, Direction.EAST, EAST, Direction.SOUTH, SOUTH, Direction.WEST, WEST))
     );
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private final Function<BlockState, VoxelShape> shapes;
@@ -51,14 +50,13 @@ public class BeamBlock extends Block implements SimpleWaterloggedBlock {
         this.registerDefaultState(
                 this.stateDefinition
                         .any()
-                        .setValue(UP, BeamSide.TALL)
-                        .setValue(DOWN, BeamSide.NONE)
+                        .setValue(AXIS, Direction.Axis.Y)
+                        .setValue(UP, true)
+                        .setValue(DOWN, false)
                         .setValue(NORTH, BeamSide.NONE)
                         .setValue(EAST, BeamSide.NONE)
                         .setValue(SOUTH, BeamSide.NONE)
                         .setValue(WEST, BeamSide.NONE)
-                        .setValue(HORIZONTAL, false)
-                        .setValue(HORIZONTAL_FACING, Direction.NORTH)
                         .setValue(WATERLOGGED, false)
         );
         this.shapes = this.makeShapes(false);
@@ -72,12 +70,24 @@ public class BeamBlock extends Block implements SimpleWaterloggedBlock {
         final int width = 6;
 
         VoxelShape post = Block.column(8.0, 0.0, postHeight);
-        Map<Direction, VoxelShape> horizontalPost = Shapes.rotateHorizontal(Shapes.rotate(post, OctahedralGroup.BLOCK_ROT_X_270.compose(OctahedralGroup.IDENTITY)));
+        Map<Direction.Axis, VoxelShape> horizontalPost = Shapes.rotateHorizontalAxis(Shapes.rotate(post, OctahedralGroup.BLOCK_ROT_X_270));
         Map<Direction, VoxelShape> connector = Shapes.rotateAll(Block.boxZ(8.0, 0.0, 4.0));
         Map<Direction, VoxelShape> low = Shapes.rotateHorizontal(Block.boxZ(width, 0.0, collision ? collisionHeight : wallTop, 0.0, 11.0));
         Map<Direction, VoxelShape> tall = Shapes.rotateHorizontal(Block.boxZ(width, 0.0, collision ? collisionHeight : postHeight, 0.0, 11.0));
         return this.getShapeForEachState(state -> {
-            VoxelShape shape = state.getValue(HORIZONTAL) ? horizontalPost.get(state.getValue(HORIZONTAL_FACING)) : Shapes.empty();
+            VoxelShape shape;
+            if (state.getValue(AXIS) == Direction.Axis.Y) {
+                shape = state.getValue(UP) ? post : Shapes.empty();
+            } else {
+                shape = horizontalPost.get(state.getValue(AXIS));
+                if (state.getValue(UP)) {
+                    shape = Shapes.or(shape, connector.get(Direction.UP));
+                }
+
+                if (state.getValue(DOWN)) {
+                    shape = Shapes.or(shape, connector.get(Direction.DOWN));
+                }
+            }
 
             for (Map.Entry<Direction, EnumProperty<BeamSide>> entry : PROPERTY_BY_DIRECTION.entrySet()) {
                 Direction direction = entry.getKey();
@@ -85,7 +95,7 @@ public class BeamBlock extends Block implements SimpleWaterloggedBlock {
                     case NONE -> Shapes.empty();
                     case CONNECTOR -> connector.get(direction);
                     case LOW -> low.get(direction);
-                    case TALL -> direction == Direction.UP ? post : tall.get(direction);
+                    case TALL -> tall.get(direction);
                 });
             }
 
@@ -111,7 +121,7 @@ public class BeamBlock extends Block implements SimpleWaterloggedBlock {
     private boolean connectsTo(final BlockState state, final boolean faceSolid, final Direction direction) {
         Block block = state.getBlock();
         boolean connectedFenceGate = block instanceof FenceGateBlock && FenceGateBlock.connectsToDirection(state, direction);
-        return (state.is(BlockTags.WALLS) && !state.getValueOrElse(HORIZONTAL, false)) || (!isExceptionForConnection(state) && faceSolid) || block instanceof IronBarsBlock || connectedFenceGate;
+        return isVerticalPost(state) || (!isExceptionForConnection(state) && faceSolid) || block instanceof IronBarsBlock || connectedFenceGate;
     }
 
     @Override
@@ -134,7 +144,7 @@ public class BeamBlock extends Block implements SimpleWaterloggedBlock {
         for (Direction direction : context.getNearestLookingDirections()) {
             BlockState state = direction.getAxis() == Direction.Axis.Y
                     ? this.verticalState(level, pos, waterlogged)
-                    : this.horizontalState(level, pos, waterlogged, direction.getOpposite());
+                    : this.horizontalState(level, pos, waterlogged, direction.getAxis());
 
             if (state.canSurvive(level, pos)) {
                 return state;
@@ -144,36 +154,36 @@ public class BeamBlock extends Block implements SimpleWaterloggedBlock {
         return null;
     }
 
-    private BlockState horizontalState(final LevelReader level, final BlockPos pos, final boolean waterlogged, final Direction facing) {
+    private BlockState horizontalState(final LevelReader level, final BlockPos pos, final boolean waterlogged, final Direction.Axis axis) {
         BlockState state = this.defaultBlockState()
                 .setValue(WATERLOGGED, waterlogged)
-                .setValue(HORIZONTAL, true)
-                .setValue(HORIZONTAL_FACING, facing);
+                .setValue(AXIS, axis);
 
-        for (Map.Entry<Direction, EnumProperty<BeamSide>> entry : PROPERTY_BY_DIRECTION.entrySet()) {
-            Direction direction = entry.getKey();
-            state = state.setValue(entry.getValue(), horizontalSide(state, direction, level.getBlockState(pos.relative(direction))));
+        for (Direction direction : Direction.values()) {
+            state = horizontalUpdate(state, direction, level.getBlockState(pos.relative(direction)));
         }
 
         return state;
     }
 
-    private static BeamSide horizontalSide(final BlockState state, final Direction direction, final BlockState neighbour) {
-        Direction.Axis axis = direction.getAxis();
-        if (axis == state.getValue(HORIZONTAL_FACING).getAxis()) {
-            return BeamSide.NONE;
-        }
-
-        boolean connects = axis == Direction.Axis.Y ? isVerticalPost(neighbour) : isHorizontalBeamAlong(neighbour, axis);
-        return connects ? BeamSide.CONNECTOR : BeamSide.NONE;
+    private static BlockState horizontalUpdate(final BlockState state, final Direction direction, final BlockState neighbour) {
+        return switch (direction) {
+            case UP -> state.setValue(UP, isVerticalPost(neighbour));
+            case DOWN -> state.setValue(DOWN, isVerticalPost(neighbour));
+            default -> {
+                Direction.Axis axis = direction.getAxis();
+                boolean connects = axis != state.getValue(AXIS) && isHorizontalBeamAlong(neighbour, axis);
+                yield state.setValue(PROPERTY_BY_DIRECTION.get(direction), connects ? BeamSide.CONNECTOR : BeamSide.NONE);
+            }
+        };
     }
 
     private static boolean isVerticalPost(final BlockState state) {
-        return state.is(BlockTags.WALLS) && !state.getValueOrElse(HORIZONTAL, false);
+        return state.is(BlockTags.WALLS) && !(state.getBlock() instanceof BeamBlock && state.getValue(AXIS) != Direction.Axis.Y);
     }
 
     private static boolean isHorizontalBeamAlong(final BlockState state, final Direction.Axis axis) {
-        return state.getBlock() instanceof BeamBlock && state.getValue(HORIZONTAL) && state.getValue(HORIZONTAL_FACING).getAxis() == axis;
+        return state.getBlock() instanceof BeamBlock && state.getValue(AXIS) == axis;
     }
 
     private BlockState verticalState(final LevelReader level, final BlockPos pos, final boolean waterlogged) {
@@ -215,8 +225,8 @@ public class BeamBlock extends Block implements SimpleWaterloggedBlock {
             ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
 
-        if (state.getValue(HORIZONTAL)) {
-            return state.setValue(PROPERTY_BY_DIRECTION.get(directionToNeighbour), horizontalSide(state, directionToNeighbour, neighbourState));
+        if (state.getValue(AXIS) != Direction.Axis.Y) {
+            return horizontalUpdate(state, directionToNeighbour, neighbourState);
         } else if (directionToNeighbour == Direction.DOWN) {
             return super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
         } else {
@@ -258,12 +268,12 @@ public class BeamBlock extends Block implements SimpleWaterloggedBlock {
     ) {
         VoxelShape aboveShape = topNeighbour.getCollisionShape(level, topPos).getFaceShape(Direction.DOWN);
         BlockState sidesUpdatedState = this.updateSides(state, north, east, south, west, aboveShape);
-        return sidesUpdatedState.setValue(UP, this.shouldRaisePost(sidesUpdatedState, topNeighbour, aboveShape) ? BeamSide.TALL : BeamSide.NONE);
+        return sidesUpdatedState.setValue(UP, this.shouldRaisePost(sidesUpdatedState, topNeighbour, aboveShape));
     }
 
     private boolean shouldRaisePost(final BlockState state, final BlockState topNeighbour, final VoxelShape aboveShape) {
         boolean topNeighbourHasPost = topNeighbour.getBlock() instanceof WallBlock && topNeighbour.getValue(WallBlock.UP)
-                || topNeighbour.getBlock() instanceof BeamBlock && topNeighbour.getValue(UP) == BeamSide.TALL;
+                || topNeighbour.getBlock() instanceof BeamBlock && topNeighbour.getValue(AXIS) == Direction.Axis.Y && topNeighbour.getValue(UP);
         if (topNeighbourHasPost) {
             return true;
         }
@@ -319,7 +329,7 @@ public class BeamBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(UP, DOWN, NORTH, EAST, WEST, SOUTH, HORIZONTAL, HORIZONTAL_FACING, WATERLOGGED);
+        builder.add(AXIS, UP, DOWN, NORTH, EAST, WEST, SOUTH, WATERLOGGED);
     }
 
     @Override
@@ -340,17 +350,15 @@ public class BeamBlock extends Block implements SimpleWaterloggedBlock {
             default -> state;
         };
 
-        return state.getValue(HORIZONTAL) ? rotated.setValue(HORIZONTAL_FACING, rotation.rotate(state.getValue(HORIZONTAL_FACING))) : rotated;
+        return RotatedPillarBlock.rotatePillar(rotated, rotation);
     }
 
     @Override
     protected BlockState mirror(final BlockState state, final Mirror mirror) {
-        BlockState mirrored = switch (mirror) {
+        return switch (mirror) {
             case LEFT_RIGHT -> state.setValue(NORTH, state.getValue(SOUTH)).setValue(SOUTH, state.getValue(NORTH));
             case FRONT_BACK -> state.setValue(EAST, state.getValue(WEST)).setValue(WEST, state.getValue(EAST));
             default -> state;
         };
-
-        return state.getValue(HORIZONTAL) ? mirrored.setValue(HORIZONTAL_FACING, mirror.mirror(state.getValue(HORIZONTAL_FACING))) : mirrored;
     }
 }
