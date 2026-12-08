@@ -20,6 +20,9 @@
         ],
         "net/minecraft/client/renderer/texture/TextureAtlas": [
             "me/imbanana/whatwemissed/util/IScrollingAtlas"
+        ],
+        "net/minecraft/world/entity/ai/behavior/TransportItemsBetweenContainers$TransportItemTarget": [
+            "me/imbanana/whatwemissed/util/ITransportItemTarget"
         ]
     },
     "accessWidener": "what_we_missed.accesswidener"

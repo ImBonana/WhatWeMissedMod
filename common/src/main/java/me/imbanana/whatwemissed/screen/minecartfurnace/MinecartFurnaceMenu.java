@@ -84,8 +84,9 @@ public class MinecartFurnaceMenu extends AbstractContainerMenu {
     }
 
     public static class FuelSlot extends Slot {
+
         public FuelSlot(Container container, int slot, int x, int y) {
-            super(container, slot, x, y);
+            super(container, slot, x, y, Slot.Section.FUEL);
         }
 
         @Override

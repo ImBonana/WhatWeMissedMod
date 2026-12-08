@@ -4,20 +4,21 @@ import me.imbanana.whatwemissed.entity.ModEntityTypes;
 import me.imbanana.whatwemissed.item.components.CopperStateDataComponent;
 import me.imbanana.whatwemissed.item.custom.MinecartCopperChestItem;
 import me.imbanana.whatwemissed.registry.ModRegistry;
-import net.minecraft.core.dispenser.MinecartDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.DispenserBlock;
 
 import java.util.function.Function;
 
 public class ModItems {
     public static final Item COPPER_CHEST_MINECART = register(
             ModItemIds.COPPER_CHEST_MINECART,
-            properties -> new MinecartCopperChestItem(ModEntityTypes.COPPER_CHEST_MINECART, properties),
+            MinecartCopperChestItem::new,
             new Item.Properties()
                     .stacksTo(1)
+                    .spawns(ModEntityTypes.COPPER_CHEST_MINECART)
+                    .dispensed(DispenseBehaviorIds.MINECART)
                     .component(ModDataComponents.COPPER_STATE, CopperStateDataComponent.DEFAULT)
     );
 
@@ -27,7 +28,5 @@ public class ModItems {
         return item;
     }
 
-    public static void init() {
-        DispenserBlock.registerBehavior(COPPER_CHEST_MINECART, new MinecartDispenseItemBehavior(ModEntityTypes.COPPER_CHEST_MINECART));
-    }
+    public static void init() { }
 }

@@ -4,16 +4,14 @@ import me.imbanana.whatwemissed.item.ModDataComponents;
 import me.imbanana.whatwemissed.item.components.CopperStateDataComponent;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MinecartItem;
 
 import java.util.Objects;
 
 public class MinecartCopperChestItem extends MinecartItem {
-    public MinecartCopperChestItem(EntityType<? extends AbstractMinecart> type, Properties properties) {
-        super(type, properties);
+    public MinecartCopperChestItem( Properties properties) {
+        super(properties);
     }
 
     @Override

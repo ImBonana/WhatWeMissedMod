@@ -219,7 +219,7 @@ public class CustomMinecartBehavior extends NewMinecartBehavior {
         if (towardsHorizontal > 1.0E-4) {
             
             double maxVertical = inHill ? horizontalSpeed : horizontalSpeed * 0.25;
-            double vertical = Mth.clamp(towardsOut.y / towardsHorizontal * horizontalSpeed, -maxVertical, maxVertical);
+            double vertical = Math.clamp(towardsOut.y / towardsHorizontal * horizontalSpeed, -maxVertical, maxVertical);
             movement = new Vec3(
                     towardsOut.x / towardsHorizontal * horizontalSpeed,
                     vertical,

@@ -1,7 +1,7 @@
 package me.imbanana.whatwemissed.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import me.imbanana.whatwemissed.render.ModRenderPipelines;
 import me.imbanana.whatwemissed.util.IScrollingAnimationState;
 import net.minecraft.client.renderer.texture.SpriteContents;
@@ -57,7 +57,7 @@ public abstract class SpriteContentsAnimationStateMixin implements IScrollingAni
 
     @ModifyArg(
             method = "drawToAtlas",
-            at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;getCompiledPipeline(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;")
+            at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;getCompiledPipeline(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout$Subpass;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;")
     )
     private RenderPipeline useScrollPipeline(RenderPipeline pipeline) {
         return this.what_we_missed$isScrolling() ? ModRenderPipelines.ANIMATE_SPRITE_SCROLL : pipeline;

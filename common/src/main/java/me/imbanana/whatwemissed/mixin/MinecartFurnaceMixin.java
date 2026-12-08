@@ -105,7 +105,7 @@ public abstract class MinecartFurnaceMixin extends AbstractMinecart implements C
     @Override
     protected void destroy(ServerLevel level, DamageSource source) {
         super.destroy(level, source);
-        this.chestVehicleDestroyed(source, level, this);
+        this.chestVehicleDestroyed(source, level);
     }
     @Override
     public ItemStack getItem(int slot) { return this.getChestVehicleItem(slot);}

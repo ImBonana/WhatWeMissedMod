@@ -129,7 +129,7 @@ public class TransportItemsWithMinecarts extends TransportItemsBetweenContainers
         if (this.isWithinTargetDistance(3.0, target, level, body, this.getCenterPos(body)) && this.isAnotherMobInteractingWithTarget(target, level)) {
             this.startQueuing(body);
         } else if (this.isWithinTargetDistance(getInteractionRange(body), target, level, body, this.getCenterPos(body))) {
-            this.startOnReachedTargetInteraction(target, body);
+            this.startOnReachedTargetInteraction(target, level, body);
         } else {
             this.walkTowardsTarget(body);
         }
@@ -146,15 +146,20 @@ public class TransportItemsWithMinecarts extends TransportItemsBetweenContainers
             this.ticksSinceReachingTarget++;
             this.onTargetInteraction(target, body);
             if (this.ticksSinceReachingTarget >= 60) {
-                this.doReachedTargetInteraction(
-                        body,
-                        target.container(),
-                        this::pickUpItems,
-                        (mob, container) -> this.stopTargetingCurrentTarget(body),
-                        this::putDownItem,
-                        (mob, container) -> this.stopTargetingCurrentTarget(body)
-                );
-                this.onStartTravelling(body);
+                Container container = target.container(level);
+                if (container != null) {
+                    this.doReachedTargetInteraction(
+                            body,
+                            container,
+                            this::pickUpItems,
+                            (mob, ignored) -> this.stopTargetingCurrentTarget(body),
+                            this::putDownItem,
+                            (mob, ignored) -> this.stopTargetingCurrentTarget(body)
+                    );
+                    this.onStartTravelling(body);
+                } else {
+                    this.stopTargetingCurrentTarget(body);
+                }
             }
         }
     }
@@ -179,16 +184,21 @@ public class TransportItemsWithMinecarts extends TransportItemsBetweenContainers
         }
     }
 
-    private void startOnReachedTargetInteraction(final Target target, final PathfinderMob body) {
-        this.doReachedTargetInteraction(
-                body,
-                target.container(),
-                this.onReachedInteraction(ContainerInteractionState.PICKUP_ITEM),
-                this.onReachedInteraction(ContainerInteractionState.PICKUP_NO_ITEM),
-                this.onReachedInteraction(ContainerInteractionState.PLACE_ITEM),
-                this.onReachedInteraction(ContainerInteractionState.PLACE_NO_ITEM)
-        );
-        this.setTransportingState(TransportItemState.INTERACTING);
+    private void startOnReachedTargetInteraction(final Target target, final Level level, final PathfinderMob body) {
+        Container container = target.container(level);
+        if (container != null) {
+            this.doReachedTargetInteraction(
+                    body,
+                    container,
+                    this.onReachedInteraction(ContainerInteractionState.PICKUP_ITEM),
+                    this.onReachedInteraction(ContainerInteractionState.PICKUP_NO_ITEM),
+                    this.onReachedInteraction(ContainerInteractionState.PLACE_ITEM),
+                    this.onReachedInteraction(ContainerInteractionState.PLACE_NO_ITEM)
+            );
+            this.setTransportingState(TransportItemState.INTERACTING);
+        } else {
+            this.stopTargetingCurrentTarget(body);
+        }
     }
 
     private void onStartTravelling(final PathfinderMob body) {
@@ -617,15 +627,17 @@ public class TransportItemsWithMinecarts extends TransportItemsBetweenContainers
         }
 
         private static Target of(final AbstractMinecartContainer minecart) {
-            return new Target(new TransportItemTarget(minecart.blockPosition(), minecart, null, minecart.getDefaultDisplayBlockState()), minecart);
+            TransportItemTarget vanilla = new TransportItemTarget(minecart.blockPosition(), null, minecart.getDefaultDisplayBlockState());
+            vanilla.what_we_missed$setContainer(minecart);
+            return new Target(vanilla, minecart);
         }
 
         private BlockPos pos() {
             return this.vanilla.pos();
         }
 
-        private Container container() {
-            return this.vanilla.container();
+        private @Nullable Container container(final Level level) {
+            return this.minecart != null ? this.minecart : this.vanilla.getBlockEntityContainer(level);
         }
 
         private BlockEntity blockEntity() {

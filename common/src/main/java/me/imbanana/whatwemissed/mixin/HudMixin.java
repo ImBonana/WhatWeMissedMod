@@ -3,7 +3,6 @@ package me.imbanana.whatwemissed.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import me.imbanana.whatwemissed.screen.hud.MinecartSpeedBar;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -45,23 +44,23 @@ public abstract class HudMixin {
             method = {"extractHotbarAndDecorations", "extractContextualInfoBarBackground"},
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+                    target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
             )
     )
-    private void drawSpeedBarBackground(ContextualBar instance, GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, Operation<Void> original) {
+    private void drawSpeedBarBackground(ContextualBar instance, GuiGraphicsExtractor graphics, Operation<Void> original) {
         ContextualBar speedBar = this.what_we_missed$minecartBar();
-        original.call(speedBar != null ? speedBar : instance, graphics, deltaTracker);
+        original.call(speedBar != null ? speedBar : instance, graphics);
     }
 
     @WrapOperation(
             method = {"extractHotbarAndDecorations", "extractContextualInfoBar"},
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+                    target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
             )
     )
-    private void drawSpeedBarForeground(ContextualBar instance, GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, Operation<Void> original) {
+    private void drawSpeedBarForeground(ContextualBar instance, GuiGraphicsExtractor graphics, Operation<Void> original) {
         ContextualBar speedBar = this.what_we_missed$minecartBar();
-        original.call(speedBar != null ? speedBar : instance, graphics, deltaTracker);
+        original.call(speedBar != null ? speedBar : instance, graphics);
     }
 }

@@ -7,10 +7,7 @@ import me.imbanana.whatwemissed.screen.copperpipe.CopperPipeMenu;
 import me.imbanana.whatwemissed.util.CopperPipeConnection;
 import me.imbanana.whatwemissed.util.FilterMode;
 import me.imbanana.whatwemissed.util.ImplementedContainer;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.NonNullList;
+import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -180,7 +177,7 @@ public class CopperPipeBlockEntity extends BlockEntity implements ImplementedCon
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return this.saveCustomOnly(registries);
     }
 

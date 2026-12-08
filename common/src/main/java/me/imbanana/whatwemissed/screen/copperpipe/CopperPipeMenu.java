@@ -76,7 +76,7 @@ public class CopperPipeMenu extends AbstractContainerMenu {
 
     private class FilterSlot extends Slot {
         public FilterSlot(Container container, int slot, int x, int y) {
-            super(container, slot, x, y);
+            super(container, slot, x, y, Section.CONTAINER);
         }
 
         @Override

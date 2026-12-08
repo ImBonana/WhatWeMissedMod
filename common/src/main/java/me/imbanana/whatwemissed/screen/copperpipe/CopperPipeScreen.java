@@ -4,10 +4,11 @@ import me.imbanana.whatwemissed.WhatWeMissed;
 import me.imbanana.whatwemissed.util.FilterMode;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Checkbox;
+import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -34,16 +35,19 @@ public class CopperPipeScreen extends AbstractContainerScreen<CopperPipeMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, BACKGROUND_TEXTURE_WIDTH, BACKGROUND_TEXTURE_HEIGHT);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, CONTAINER_TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, BACKGROUND_TEXTURE_WIDTH, BACKGROUND_TEXTURE_HEIGHT);
+
     }
 
     public class FilterModeButton extends Checkbox {
-        private static final Identifier BLACKLIST_HIGHLIGHTED_SPRITE = WhatWeMissed.idOf("widget/filter_blacklist_button_highlighted");
-        private static final Identifier BLACKLIST_SPRITE = WhatWeMissed.idOf("widget/filter_blacklist_button");
-        private static final Identifier WHITELIST_HIGHLIGHTED_SPRITE = WhatWeMissed.idOf("widget/filter_whitelist_button_highlighted");
-        private static final Identifier WHITELIST_SPRITE = WhatWeMissed.idOf("widget/filter_whitelist_button");
+        private static final WidgetSprites SPRITES = new WidgetSprites(
+                WhatWeMissed.idOf("widget/filter_blacklist_button"),
+                WhatWeMissed.idOf("widget/filter_whitelist_button"),
+                WhatWeMissed.idOf("widget/filter_blacklist_button_highlighted"),
+                WhatWeMissed.idOf("widget/filter_whitelist_button_highlighted")
+        );
 
         private final Supplier<FilterMode> modeGetter;
         private final int buttonId;
@@ -69,16 +73,10 @@ public class CopperPipeScreen extends AbstractContainerScreen<CopperPipeMenu> {
         }
 
         @Override
-        public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-            Minecraft minecraft = Minecraft.getInstance();
-            Identifier sprite;
-            if (this.selected()) {
-                sprite = this.isHoveredOrFocused() ? BLACKLIST_HIGHLIGHTED_SPRITE : BLACKLIST_SPRITE;
-            } else {
-                sprite = this.isHoveredOrFocused() ? WHITELIST_HIGHLIGHTED_SPRITE : WHITELIST_SPRITE;
-            }
-
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, this.getX(), this.getY(), 16, 16, ARGB.white(this.alpha));
+        public void extractContents(GuiGraphicsExtractor graphics) {
+            graphics.blitSprite(
+                    GuiPipeline.TEXTURED, SPRITES.get(this.selected(), this.isHighlighted()), this.getX(), this.getY(), 16, 16, ARGB.white(this.alpha)
+            );
         }
     }
 }

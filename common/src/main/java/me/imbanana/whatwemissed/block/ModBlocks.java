@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -23,7 +24,7 @@ public class ModBlocks {
     public static final Block DEBUG_REDSTONE_SIGNAL = registerWithItem(ModBlockItemIds.DEBUG_REDSTONE_SIGNAL, RedstoneSignalBlock::new, BlockBehaviour.Properties.of()
             .mapColor(MapColor.FIRE)
             .strength(5.0F, 6.0F)
-            .sound(SoundType.METAL)
+            .sound(BlockSoundSets.METAL)
             .isRedstoneConductor((state, level, pos) -> false)
     );
 
@@ -41,7 +42,7 @@ public class ModBlocks {
                         .mapColor(mapColor)
                         .noCollision()
                         .strength(0.7f)
-                        .sound(SoundType.COPPER);
+                        .sound(BlockSoundSets.COPPER);
             }
     );
     public static final WeatheringCopperCollection<Block> COPPER_PIPE = WeatheringCopperCollection.registerBlocks(
@@ -58,17 +59,17 @@ public class ModBlocks {
                         .mapColor(mapColor)
                         .requiresCorrectToolForDrops()
                         .strength(3.0F, 6.0F)
-                        .sound(SoundType.COPPER);
+                        .sound(BlockSoundSets.COPPER);
             }
     );
     public static final Block RAIL_JUNCTION = registerWithItem(
-            ModBlockItemIds.RAIL_JUNCTION, RailJunctionBlock::new, BlockBehaviour.Properties.of().noCollision().strength(0.7F).sound(SoundType.METAL)
+            ModBlockItemIds.RAIL_JUNCTION, RailJunctionBlock::new, BlockBehaviour.Properties.of().noCollision().strength(0.7F).sound(BlockSoundSets.METAL)
     );
     public static final Block DIRECTOR_RAIL = registerWithItem(
-            ModBlockItemIds.DIRECTOR_RAIL, DirectorRailBlock::new, BlockBehaviour.Properties.of().noCollision().strength(0.7F).sound(SoundType.METAL)
+            ModBlockItemIds.DIRECTOR_RAIL, DirectorRailBlock::new, BlockBehaviour.Properties.of().noCollision().strength(0.7F).sound(BlockSoundSets.METAL)
     );
     public static final Block CONVEYOR_RAIL = registerWithItem(
-            ModBlockItemIds.CONVEYOR_RAIL, ConveyorRailBlock::new, BlockBehaviour.Properties.of().noCollision().strength(0.7F).sound(SoundType.METAL)
+            ModBlockItemIds.CONVEYOR_RAIL, ConveyorRailBlock::new, BlockBehaviour.Properties.of().noCollision().strength(0.7F).sound(BlockSoundSets.METAL)
     );
     public static final Block TACKY_PISTON = registerWithItem(ModBlockItemIds.TACKY_PISTON, TackyPistonBlock::new, Blocks.pistonProperties());
     public static final Block OAK_BEAM = registerWoodBeam(ModBlockItemIds.OAK_BEAM, Blocks.OAK_LOG);
