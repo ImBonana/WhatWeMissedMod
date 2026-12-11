@@ -35,10 +35,18 @@ subprojects {
         // Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
         // See https://docs.gradle.org/current/userguide/declaring_repositories.html
         // for more information about repositories.
+
+        maven {
+            name 'Xander Maven'
+            url 'https://maven.isxander.dev/releases'
+        }
     }
 
     dependencies {
         minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
+
+        compileOnly "org.projectlombok:lombok:$rootProject.lombok_version"
+        annotationProcessor "org.projectlombok:lombok:$rootProject.lombok_version"
     }
 
     java {
@@ -98,7 +106,8 @@ subprojects {
                     modrinth_id: project.modrinth_id,
                     java_version: project.java_version,
                     mc_version_range: project.property(loader + "_game_version_range"),
-                    loader_version_range: project.property(loader + "_loader_version_range")
+                    loader_version_range: project.property(loader + "_loader_version_range"),
+                    yacl_version: project.yacl_version
             ]
 
             inputs.properties projProperties
@@ -121,6 +130,12 @@ subprojects {
             if (loader == "fabric") {
                 dependencies {
                     required.project "fabric-api"
+                    required.project "yacl"
+                    optional.project "modmenu"
+                }
+            } else if (loader == "neoforge") {
+                dependencies {
+                    required.project "yacl"
                 }
             }
         }

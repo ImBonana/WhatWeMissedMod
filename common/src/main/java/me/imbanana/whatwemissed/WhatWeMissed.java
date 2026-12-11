@@ -2,6 +2,7 @@ package me.imbanana.whatwemissed;
 
 import me.imbanana.whatwemissed.block.ModBlockEntityTypes;
 import me.imbanana.whatwemissed.block.ModBlocks;
+import me.imbanana.whatwemissed.config.ModConfig;
 import me.imbanana.whatwemissed.dataattachment.ModAttachments;
 import me.imbanana.whatwemissed.dataattachment.ModDataAttachmentTypes;
 import me.imbanana.whatwemissed.entity.ModEntityTypes;
@@ -12,6 +13,7 @@ import me.imbanana.whatwemissed.network.ModNetwork;
 import me.imbanana.whatwemissed.registry.ModRegistry;
 import me.imbanana.whatwemissed.screen.ModMenuTypes;
 import me.imbanana.whatwemissed.services.PlatformBootstrap;
+import me.imbanana.whatwemissed.services.PlatformService;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -23,10 +25,15 @@ public final class WhatWeMissed {
     public static final String MOD_ID = "what_we_missed";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+    private static PlatformService platformService = null;
+
     public static void init() {
         PlatformBootstrap services = ServiceLoader.load(PlatformBootstrap.class)
                 .findFirst()
                 .orElseThrow(() -> new IllegalStateException("No PlatformBootstrap service file found"));
+
+        platformService = services.platform();
+        ModConfig.HANDLER.load();
 
         ModNetwork.loadService(services.network());
         ModRegistry.loadService(services.registry());
@@ -46,5 +53,9 @@ public final class WhatWeMissed {
 
     public static Identifier idOf(String path) {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    }
+
+    public static PlatformService platform() {
+        return platformService;
     }
 }

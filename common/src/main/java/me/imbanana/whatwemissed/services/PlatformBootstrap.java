@@ -7,4 +7,5 @@ public interface PlatformBootstrap {
     NetworkService network();
     RegistryService registry();
     DataAttachmentService dataAttachment();
+    PlatformService platform();
 }
