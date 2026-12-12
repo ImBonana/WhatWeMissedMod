@@ -22,7 +22,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TrainController {
-    private static final double SPACING = 2.2;
     private static final double GAP_EASE = 0.1;
     private static final int LANDING_AIRBORNE_TICKS = 3;
     private static final double PATH_MARGIN = 4.0;
@@ -90,7 +89,7 @@ public class TrainController {
 
         double finalSpeed = front.getDeltaMovement().horizontalDistance();
         double[] gapsBefore = state.copyGaps();
-        state.easeGapsTowards(SPACING, GAP_EASE);
+        state.easeGapsTowardsSpacing(GAP_EASE);
 
         int firstCross = firstCrossTrackLink(level, carts);
         for (int i = firstCross; i < trainSize; i++) {

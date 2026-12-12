@@ -1,5 +1,6 @@
 package me.imbanana.whatwemissed.managers.minecart.train;
 
+import me.imbanana.whatwemissed.util.ChainType;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 
 import java.util.ArrayList;
@@ -57,7 +58,17 @@ public class TrainChain {
 
     public List<UUID> memberIds() {
         List<UUID> ids = new ArrayList<>(this.carts.size());
-        for (AbstractMinecart cart : this.carts) ids.add(cart.getUUID());
+        for (AbstractMinecart cart : this.carts) {
+            ids.add(cart.getUUID());
+        }
         return ids;
+    }
+
+    public List<ChainType> chainTypes() {
+        List<ChainType> types = new ArrayList<>(this.carts.size() - 1);
+        for (int i = 1; i < this.carts.size(); i++) {
+            types.add(this.carts.get(i).what_we_missed$getParentChainType());
+        }
+        return types;
     }
 }

@@ -10,11 +10,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
 public enum ChainType implements StringRepresentable {
-    IRON("iron", 0, Items.IRON_CHAIN),
-    COPPER("copper", 1, Items.COPPER_CHAIN.weathering().unaffected()),
-    COPPER_EXPOSED("exposed_copper", 2, Items.COPPER_CHAIN.weathering().exposed()),
-    COPPER_WEATHERED("weathered_copper", 3, Items.COPPER_CHAIN.weathering().weathered()),
-    COPPER_OXIDIZED("oxidized_copper", 4, Items.COPPER_CHAIN.weathering().oxidized());
+    IRON("iron", 0, Items.IRON_CHAIN, 2.2),
+    COPPER("copper", 1, Items.COPPER_CHAIN.weathering().unaffected(), 3.2),
+    COPPER_EXPOSED("exposed_copper", 2, Items.COPPER_CHAIN.weathering().exposed(), 2.7),
+    COPPER_WEATHERED("weathered_copper", 3, Items.COPPER_CHAIN.weathering().weathered(), 1.7),
+    COPPER_OXIDIZED("oxidized_copper", 4, Items.COPPER_CHAIN.weathering().oxidized(), 1.2);
 
     public static final Codec<ChainType> CODEC = StringRepresentable.fromEnum(ChainType::values);
     public static final StreamCodec<ByteBuf, ChainType> STREAM_CODEC = ByteBufCodecs.idMapper(
@@ -27,11 +27,13 @@ public enum ChainType implements StringRepresentable {
     private final String name;
     private final int id;
     private final Item dropItem;
+    private final double spacing;
 
-    ChainType(String name, int id, Item dropItem) {
+    ChainType(String name, int id, Item dropItem, double spacing) {
         this.name = name;
         this.id = id;
         this.dropItem = dropItem;
+        this.spacing = spacing;
     }
 
     @Override
@@ -45,5 +47,9 @@ public enum ChainType implements StringRepresentable {
 
     public int getId() {
         return id;
+    }
+
+    public double getSpacing() {
+        return spacing;
     }
 }

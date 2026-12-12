@@ -35,7 +35,7 @@ public class MinecartLinkManager {
         double playerReach = player.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE);
         if (player.distanceTo(first) > playerReach || player.distanceTo(second) > playerReach) return;
 
-        if (first.distanceTo(second) > 3) {
+        if (first.distanceTo(second) > 3.5) {
             return;
         }
 

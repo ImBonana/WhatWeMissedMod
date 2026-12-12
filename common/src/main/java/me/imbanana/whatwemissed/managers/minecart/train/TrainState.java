@@ -1,5 +1,6 @@
 package me.imbanana.whatwemissed.managers.minecart.train;
 
+import me.imbanana.whatwemissed.util.ChainType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -12,19 +13,21 @@ public final class TrainState {
     private static final double EXTENSION_LENGTH = 4.0;
 
     private final List<UUID> members;
+    private final List<ChainType> chainTypes;
     private final List<Vec3> spine = new ArrayList<>();
     private final double[] gaps;
     private boolean frontIsHead = true;
     private int airborneTicks;
 
-    private TrainState(List<UUID> members, double[] gaps) {
+    private TrainState(List<UUID> members, List<ChainType> chainTypes, double[] gaps) {
         this.members = members;
+        this.chainTypes = chainTypes;
         this.gaps = gaps;
     }
 
     public static TrainState create(TrainChain chain) {
         int trainSize = chain.size();
-        TrainState state = new TrainState(chain.memberIds(), new double[trainSize - 1]);
+        TrainState state = new TrainState(chain.memberIds(), chain.chainTypes(), new double[trainSize - 1]);
         Level level = chain.cart(0).level();
 
         state.spine.add(chain.cart(0).position());
@@ -57,6 +60,7 @@ public final class TrainState {
         if (this.members.size() != chain.size()) return false;
         for (int i = 0; i < this.members.size(); i++) {
             if (!this.members.get(i).equals(chain.cart(i).getUUID())) return false;
+            if (i > 0 && this.chainTypes.get(i - 1) != chain.cart(i).what_we_missed$getParentChainType()) return false;
         }
 
         return true;
@@ -97,9 +101,9 @@ public final class TrainState {
         return this.frontIsHead ? index : this.gaps.length - 1 - index;
     }
 
-    public void easeGapsTowards(double target, double step) {
+    public void easeGapsTowardsSpacing(double step) {
         for (int i = 0; i < this.gaps.length; i++) {
-            this.gaps[i] += Math.clamp(target - this.gaps[i], -step, step);
+            this.gaps[i] += Math.clamp(this.chainTypes.get(i).getSpacing() - this.gaps[i], -step, step);
         }
     }
 
