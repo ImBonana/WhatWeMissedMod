@@ -72,6 +72,19 @@ public class CopperPipeBlock extends BaseEntityBlock implements SimpleWaterlogge
         this.registerDefaultState(defaultState);
     }
 
+    public int getTransferTime() {
+        return switch (this.weatherState) {
+            case UNAFFECTED -> 4;
+            case EXPOSED -> 8;
+            case WEATHERED -> 12;
+            case OXIDIZED -> 16;
+        };
+    }
+
+    public int getTransferAmount() {
+        return 1;
+    }
+
     public void markPipeDirty(Level level, BlockPos pipePos) {
         CopperPipeBlock.forEachOpeningInTheNetwork(level, pipePos, pos -> {
             if (level.getBlockEntity(pos) instanceof CopperPipeBlockEntity entity) {

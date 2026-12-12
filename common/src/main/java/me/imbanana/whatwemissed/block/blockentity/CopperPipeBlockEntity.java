@@ -32,7 +32,6 @@ import java.util.*;
 import java.util.stream.IntStream;
 
 public class CopperPipeBlockEntity extends BlockEntity implements ImplementedContainer, WorldlyContainer, MenuProvider {
-    private static final int TRANSFER_AMOUNT = 8;
     private static final int FILTER_SIZE = 5;
     private static final int OUTPUT_FILTER_START = 0;
     private static final int INPUT_FILTER_START = 5;
@@ -49,13 +48,14 @@ public class CopperPipeBlockEntity extends BlockEntity implements ImplementedCon
     }
 
     public void tickServer() {
-        if (level.getGameTime() % 20 != 0) return;
+        if (!(this.getBlockState().getBlock() instanceof CopperPipeBlock pipe)) return;
+        if (pipe.getTransferAmount() <= 0) return;
+        if (level.getGameTime() % pipe.getTransferTime() != 0) return;
         if (!this.shouldStay()) {
             level.removeBlockEntity(this.getBlockPos());
             return;
         }
 
-        if (!(this.getBlockState().getBlock() instanceof CopperPipeBlock pipe)) return;
 
         BlockPos containerPos = pipe.getConnectedContainerPos(this.getBlockState(), this.getBlockPos());
         if (containerPos == null) return;
@@ -73,7 +73,7 @@ public class CopperPipeBlockEntity extends BlockEntity implements ImplementedCon
             CopperPipeConnection connection = cachedConnections.get(currentConnectionIndex);
             cycleConnectionIndex();
 
-            if (transferTo(connection, container, face)) return;
+            if (transferTo(connection, container, face, pipe.getTransferAmount())) return;
         }
     }
 
@@ -82,7 +82,7 @@ public class CopperPipeBlockEntity extends BlockEntity implements ImplementedCon
                 && (dest == source || source instanceof CompoundContainer compound && compound.contains(dest));
     }
 
-    private boolean transferTo(CopperPipeConnection connection, Container source, Direction face) {
+    private boolean transferTo(CopperPipeConnection connection, Container source, Direction face, int transferAmount) {
         Container dest = CopperPipeBlock.getContainer(level, connection.containerPos());
         if (dest == null || isSameContainer(source, connection.containerPos())) return false;
 
@@ -97,7 +97,7 @@ public class CopperPipeBlockEntity extends BlockEntity implements ImplementedCon
             if (!source.canTakeItem(dest, slot, stack)) continue;
             if (source instanceof WorldlyContainer worldly && !worldly.canTakeItemThroughFace(slot, stack, face)) continue;
 
-            int amount = Math.min(stack.getCount(), TRANSFER_AMOUNT);
+            int amount = Math.min(stack.getCount(), transferAmount);
             ItemStack moving = stack.copyWithCount(amount);
             connection.transfer(moving, dest);
 
