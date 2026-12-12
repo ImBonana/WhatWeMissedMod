@@ -65,11 +65,15 @@ public class CopperPipeBlock extends BaseEntityBlock implements SimpleWaterlogge
                 .setValue(WATERLOGGED, false)
                 .setValue(OPENING, PipeOpening.NONE);
 
-        for (BooleanProperty property : PIPE_BY_DIRECTION.values()) {
-            defaultState = defaultState.setValue(property, false);
-        }
+        this.registerDefaultState(withConnections(defaultState, true));
+    }
 
-        this.registerDefaultState(defaultState);
+    private static BlockState withConnections(BlockState state, boolean connected) {
+        BlockState result = state;
+        for (BooleanProperty property : PIPE_BY_DIRECTION.values()) {
+            result = result.setValue(property, connected);
+        }
+        return result;
     }
 
     public int getTransferTime() {
@@ -219,12 +223,19 @@ public class CopperPipeBlock extends BaseEntityBlock implements SimpleWaterlogge
 
             result = result.setValue(entry.getValue(), connected);
         }
-        return result;
+        return hasConnection(result) ? result : withConnections(result, true);
+    }
+
+    private static boolean hasConnection(BlockState state) {
+        for (BooleanProperty property : PIPE_BY_DIRECTION.values()) {
+            if (state.getValue(property)) return true;
+        }
+        return false;
     }
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.connectionState(context.getLevel(), context.getClickedPos(), this.defaultBlockState());
+        return this.connectionState(context.getLevel(), context.getClickedPos(), withConnections(this.defaultBlockState(), false));
     }
 
     public boolean isValidContainer(Level level, BlockPos pos) {
