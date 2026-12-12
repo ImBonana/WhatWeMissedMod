@@ -152,6 +152,16 @@ public abstract class AbstractMinecartMixin extends VehicleEntity implements IAb
     }
 
     @Override
+    public void remove(RemovalReason reason) {
+        if (!this.level().isClientSide() && reason.shouldDestroy()) {
+            this.what_we_missed$unlinkParent();
+            this.what_we_missed$unlinkChild();
+        }
+
+        super.remove(reason);
+    }
+
+    @Override
     public void what_we_missed$turnTrainAround() {
         List<AbstractMinecart> carts = TrainChain.of((AbstractMinecart) (Object) this).carts();
         int trainSize = carts.size();
