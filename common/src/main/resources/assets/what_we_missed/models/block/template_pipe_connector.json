@@ -2,20 +2,19 @@
 	"format_version": "26.3",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"particle": "#pipe"
+		"particle": "#core"
 	},
 	"elements": [
 		{
+			"name": "copper_pipe_connector",
 			"from": [2, 2, 0],
 			"to": [14, 14, 2],
-			"rotation": {"angle": 0, "axis": "y", "origin": [12, 2, 0]},
 			"faces": {
-				"north": {"uv": [9, 1, 15, 7], "rotation": 270, "texture": "#pipe"},
-				"east": {"uv": [1, 8, 7, 9], "rotation": 90, "texture": "#pipe"},
-				"south": {"uv": [9, 1, 15, 7], "rotation": 270, "texture": "#pipe"},
-				"west": {"uv": [1, 8, 7, 9], "rotation": 270, "texture": "#pipe"},
-				"up": {"uv": [1, 8, 7, 9], "texture": "#pipe"},
-				"down": {"uv": [1, 8, 7, 9], "rotation": 180, "texture": "#pipe"}
+				"north": {"uv": [2, 2, 14, 14], "texture": "#mouth_top", "cullface": "north"},
+				"east": {"uv": [0, 14, 12, 16], "rotation": 90, "texture": "#core"},
+				"west": {"uv": [0, 14, 12, 16], "rotation": 270, "texture": "#core"},
+				"up": {"uv": [0, 14, 12, 16], "texture": "#core"},
+				"down": {"uv": [0, 14, 12, 16], "rotation": 180, "texture": "#core"}
 			}
 		}
 	]

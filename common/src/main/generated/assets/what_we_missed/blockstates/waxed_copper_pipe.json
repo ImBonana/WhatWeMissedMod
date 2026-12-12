@@ -287,7 +287,7 @@
     },
     {
       "apply": {
-        "model": "what_we_missed:block/waxed_copper_pipe_connector_flipped",
+        "model": "what_we_missed:block/waxed_copper_pipe_connector",
         "x": 90
       },
       "when": {
@@ -342,7 +342,7 @@
     },
     {
       "apply": {
-        "model": "what_we_missed:block/waxed_copper_pipe_connector_flipped",
+        "model": "what_we_missed:block/waxed_copper_pipe_connector",
         "y": 180
       },
       "when": {
@@ -361,7 +361,7 @@
     },
     {
       "apply": {
-        "model": "what_we_missed:block/waxed_copper_pipe_connector_flipped",
+        "model": "what_we_missed:block/waxed_copper_pipe_connector",
         "y": 270
       },
       "when": {

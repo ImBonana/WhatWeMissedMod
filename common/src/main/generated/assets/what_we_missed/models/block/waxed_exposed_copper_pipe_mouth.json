@@ -1,6 +1,8 @@
 {
   "parent": "what_we_missed:block/template_pipe_mouth",
   "textures": {
-    "pipe": "what_we_missed:block/exposed_copper_pipe"
+    "core": "what_we_missed:block/exposed_copper_pipe_core",
+    "mouth_side": "what_we_missed:block/exposed_copper_pipe_mouth_side",
+    "mouth_top": "what_we_missed:block/exposed_copper_pipe_mouth_top"
   }
 }

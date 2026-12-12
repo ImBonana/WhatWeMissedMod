@@ -16,11 +16,10 @@ public class ModModelTemplates {
     public static final ModelTemplate CONVEYOR_RAIL_RAISED_SW = createBlock("template_conveyor_rail_raised_sw", "_raised_sw", ModTextureSlots.RAIL_WOOD, ModTextureSlots.RAIL_CHAIN);
     public static final ModelTemplate WALL_POST_HORIZONTAL = createBlock("template_wall_post_horizontal", TextureSlot.WALL);
     public static final ModelTemplate WALL_SIDE_BEAM = createBlock("template_wall_side_beam", "_side_beam", TextureSlot.WALL);
-    public static final ModelTemplate PIPE_CORE = createBlock("template_pipe_core", "_core", ModTextureSlots.PIPE);
-    public static final ModelTemplate PIPE_CONNECTOR = createBlock("template_pipe_connector", "_connector", ModTextureSlots.PIPE);
-    public static final ModelTemplate PIPE_CONNECTOR_FLIPPED = createBlock("template_pipe_connector_flipped", "_connector_flipped", ModTextureSlots.PIPE);
-    public static final ModelTemplate PIPE_MOUTH =createBlock("template_pipe_mouth", "_mouth", ModTextureSlots.PIPE);
-    public static final ModelTemplate PIPE_INVENTORY = createBlock("template_pipe_inventory", "_inventory", ModTextureSlots.PIPE);
+    public static final ModelTemplate PIPE_CORE = createBlock("template_pipe_core", "_core", ModTextureSlots.PIPE_CORE);
+    public static final ModelTemplate PIPE_CONNECTOR = createBlock("template_pipe_connector", "_connector", ModTextureSlots.PIPE_CORE, ModTextureSlots.PIPE_MOUTH_TOP);
+    public static final ModelTemplate PIPE_MOUTH = createBlock("template_pipe_mouth", "_mouth", ModTextureSlots.PIPE_CORE, ModTextureSlots.PIPE_MOUTH_SIDE, ModTextureSlots.PIPE_MOUTH_TOP);
+    public static final ModelTemplate PIPE_INVENTORY = createBlock("template_pipe_inventory", "_inventory", ModTextureSlots.PIPE_CORE);
 
     private static ModelTemplate createBlock(final String id, final String suffix, final TextureSlot... slots) {
         return new ModelTemplate(Optional.of(WhatWeMissed.idOf("block/" + id)), Optional.of(suffix), slots);

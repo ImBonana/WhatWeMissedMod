@@ -23,17 +23,19 @@ public class PipeModelProviderHelper {
     private static final List<Direction> PIPE_CORE_DIRECTIONS = List.of(Direction.NORTH, Direction.EAST, Direction.UP);
 
     static void createPipe(BlockModelGenerators blockModelGenerators, Block block, Block textureProvider) {
-        TextureMapping texture = TextureMapping.singleSlot(ModTextureSlots.PIPE, TextureMapping.getBlockTexture(textureProvider));
+        TextureMapping texture = new TextureMapping()
+                .put(ModTextureSlots.PIPE_CORE, TextureMapping.getBlockTexture(textureProvider, "_core"))
+                .put(ModTextureSlots.PIPE_MOUTH_SIDE, TextureMapping.getBlockTexture(textureProvider, "_mouth_side"))
+                .put(ModTextureSlots.PIPE_MOUTH_TOP, TextureMapping.getBlockTexture(textureProvider, "_mouth_top"));
         MultiVariant core = BlockModelGenerators.plainVariant(ModModelTemplates.PIPE_CORE.create(block, texture, blockModelGenerators.modelOutput));
         MultiVariant connector = BlockModelGenerators.plainVariant(ModModelTemplates.PIPE_CONNECTOR.create(block, texture, blockModelGenerators.modelOutput));
-        MultiVariant connectorFlipped = BlockModelGenerators.plainVariant(ModModelTemplates.PIPE_CONNECTOR_FLIPPED.create(block, texture, blockModelGenerators.modelOutput));
         MultiVariant mouth = BlockModelGenerators.plainVariant(ModModelTemplates.PIPE_MOUTH.create(block, texture, blockModelGenerators.modelOutput));
 
-        blockModelGenerators.blockStateOutput.accept(createPipeDefinition(block, core, connector, connectorFlipped, mouth));
+        blockModelGenerators.blockStateOutput.accept(createPipeDefinition(block, core, connector, mouth));
         blockModelGenerators.registerSimpleItemModel(block, ModModelTemplates.PIPE_INVENTORY.create(block, texture, blockModelGenerators.modelOutput));
     }
 
-    private static BlockModelDefinitionGenerator createPipeDefinition(final Block block, final MultiVariant core, final MultiVariant connector, final MultiVariant connectorFlipped, final MultiVariant mouth) {
+    private static BlockModelDefinitionGenerator createPipeDefinition(final Block block, final MultiVariant core, final MultiVariant connector, final MultiVariant mouth) {
         MultiPartGenerator generator = withPipeCore(MultiPartGenerator.multiPart(block), core);
 
         for (Map.Entry<Direction, BooleanProperty> entry : CopperPipeBlock.PIPE_BY_DIRECTION.entrySet()) {
@@ -43,7 +45,7 @@ public class PipeModelProviderHelper {
                     BlockModelGenerators.condition()
                             .term(entry.getValue(), true)
                             .negatedTerm(CopperPipeBlock.OPENING, pipeOpening),
-                    ModelProviderHelper.rotate(PIPE_CORE_DIRECTIONS.contains(entry.getKey()) ? connector : connectorFlipped, entry.getKey())
+                    ModelProviderHelper.rotate(connector, entry.getKey())
             ).with(
                     BlockModelGenerators.condition().term(CopperPipeBlock.OPENING, pipeOpening),
                     ModelProviderHelper.rotate(mouth, entry.getKey())
