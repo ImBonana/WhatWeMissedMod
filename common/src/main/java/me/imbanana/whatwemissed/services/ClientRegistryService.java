@@ -14,16 +14,28 @@ import java.util.function.Supplier;
 public interface ClientRegistryService {
     /**
      * Registers the model for an entity model layer.
+     *
+     * @param layerLocation the model layer to register
+     * @param definitionSupplier a supplier of the model for the layer
      */
     void registerEntityModelLayer(ModelLayerLocation layerLocation, Supplier<LayerDefinition> definitionSupplier);
 
     /**
      * Registers a render pipeline to be compiled early, once for each render pass layout given.
+     *
+     * @param pipeline the pipeline to register
+     * @param firstRenderPassLayout the first render pass layout to compile it for
+     * @param renderPassLayouts more render pass layouts to compile it for
      */
     void registerStaticRenderPipeline(RenderPipeline pipeline, RenderPassLayout firstRenderPassLayout, RenderPassLayout... renderPassLayouts);
 
     /**
      * Adds a resource pack that ships inside the mod, from the {@code resourcepacks/<packId>} folder.
+     *
+     * @param packId the name of the pack's folder
+     * @param displayName the name shown in the resource pack menu
+     * @param required whether the pack is always on and can't be turned off
+     * @param enabledByDefault whether the pack starts turned on. Not supported on NeoForge
      */
     void registerBuiltInResourcepack(String packId, Component displayName, boolean required, boolean enabledByDefault);
 }

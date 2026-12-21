@@ -19,14 +19,13 @@ public class ModClientNetwork {
 
     /**
      * Sends a packet to the server.
+     *
+     * @param payload the packet to send
      */
     public static void sendToServer(CustomPacketPayload payload) {
         service.sendToServer(payload);
     }
 
-    /**
-     * Sets the service to use. Called once by {@link me.imbanana.whatwemissed.WhatWeMissedClient#init()}.
-     */
     public static void loadService(ClientNetworkService impl) {
         ModClientNetwork.service = impl;
     }

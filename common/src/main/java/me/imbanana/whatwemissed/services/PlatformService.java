@@ -7,7 +7,9 @@ import java.nio.file.Path;
  */
 public interface PlatformService {
     /**
-     * Returns the folder where config files are saved.
+     * Gets the folder where config files are saved.
+     *
+     * @return the config folder
      */
     Path getConfigDir();
 }

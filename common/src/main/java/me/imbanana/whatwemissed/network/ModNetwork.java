@@ -23,14 +23,14 @@ public class ModNetwork {
 
     /**
      * Sends a packet to {@code player}.
+     *
+     * @param player the player to send the packet to
+     * @param payload the packet to send
      */
     public static void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
         service.sendToPlayer(player, payload);
     }
 
-    /**
-     * Sets the service to use. Called once by {@link me.imbanana.whatwemissed.WhatWeMissed#init()}.
-     */
     public static void loadService(NetworkService impl) {
         ModNetwork.service = impl;
     }
